@@ -1,9 +1,10 @@
 /* Mitti GO static site build.
    Run from the project root:   node tools/build.mjs
    Sources:  src/templates/*.html, src/i18n.js (landing UZ/EN), src/posts.js (blog), src/pages.js (pricing, FAQ, how-it-works pages),
-             src/blog-lib.js (shared pieces), src/fonts.css (tools/fonts.py)
+             src/blog-lib.js (shared pieces), src/legal.js (documents of both apps), src/games.js + src/games-lib.js (Mitti Games),
+             src/fonts.css (tools/fonts.py)
    Output:   /index.html (x-default language chooser), /{uz,ru,en}/index.html, /{lang}/pricing/, /{lang}/faq/, /{lang}/how-it-works/, /{lang}/mission/, /{lang}/blog/index.html,
-             /{lang}/blog/<slug>/index.html, /404.html, legacy /blog.html + /post.html redirects,
+             /{lang}/blog/<slug>/index.html, /{lang}/games/ (+ privacy/, terms/), /{lang}/delete-account/, /404.html, legacy /blog.html + /post.html redirects,
              /sitemap.xml, /robots.txt, /site.webmanifest
    Every generated page has its own title, description, canonical, hreflang, Open Graph, Twitter card and JSON-LD. */
 import fs from "node:fs";
@@ -17,8 +18,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const lib = require(path.join(ROOT, "src/blog-lib.js"));
 const T = require(path.join(ROOT, "src/i18n.js"));
-const { SITE, LANGS, LANG_NAMES, L, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, postPath, abs, card, asidePost, cover, footerHTML, navHTML } = lib;
+const { SITE, LANGS, LANG_NAMES, L, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, card, asidePost, cover, footerHTML, navHTML } = lib;
 const PAGES = require(path.join(ROOT, "src/pages.js"));
+const GL = require(path.join(ROOT, "src/games-lib.js"));
 
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8");
 // headings always use the logo spelling "Mitti-GO"
@@ -124,7 +126,7 @@ function head(o) {
     `<meta name="robots" content="${o.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}">`,
     o.canonical ? `<link rel="canonical" href="${abs(o.canonical)}">` : "",
     alt,
-    `<meta name="theme-color" content="#0078FF">`,
+    `<meta name="theme-color" content="${o.themeColor || "#0078FF"}">`,
     `<meta name="google-site-verification" content="rJNAsnwTCOdMKbBCNrRhRH9m7SymnOPFsV2at637qJI">`,
     `<meta name="yandex-verification" content="eb716e5b70ac3ca6">`,
     `<link rel="icon" href="/favicon.ico" sizes="any">`,
@@ -132,7 +134,7 @@ function head(o) {
     `<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
     `<link rel="manifest" href="/site.webmanifest">`,
-    `<meta property="og:site_name" content="Mitti GO">`,
+    `<meta property="og:site_name" content="${o.siteName || "Mitti GO"}">`,
     `<meta property="og:type" content="${o.ogType || "website"}">`,
     `<meta property="og:title" content="${esc(o.ogTitle || o.title)}">`,
     `<meta property="og:description" content="${esc(o.desc)}">`,
@@ -261,6 +263,7 @@ for (const l of LANGS) {
     LANGNAV: langNav(l, HOME_ALT),
     NAV: navHTML(l, "home"),
     MNAV: navHTML(l, "home", true),
+    GAMES_CARD: GL.homeCardHTML(l),
     FOOTER: footerHTML(l, POSTS, HOME_ALT)
   });
   write(`${l}/index.html`, sizeImages(h));
@@ -356,7 +359,9 @@ const cell = (v, t) => v === 1 ? `<span class="ms yes">check_circle</span>` : v 
 
 /* The Pro prices (owner, 2026-11-08): never written into the page — the server's /public/prices gives each period in dollars (set
    in the admin panel) and in so'm at the Central Bank's rate, so nobody edits the site when a price or the rate changes. The Uzbek
-   pages show so'm, the Russian and English ones dollars. Until the answer: shimmering cards; no answer: a calm line. */
+   pages show so'm, the Russian and English ones dollars. Until the answer: shimmering cards; no answer: a calm line.
+   Mitti GO alone comes first; "both apps" (Mitti GO + Mitti Games, C77) shows only while the server sends its prices, so the
+   owner turns it on in the admin panel when Mitti Games is out. */
 const PRICES_API = "https://api.mitti-go.uz/api/v1/public/prices";
 
 function pricesHTML(t) {
@@ -366,7 +371,13 @@ function pricesHTML(t) {
 
   return `<h2 class="info-h2" id="prices">${t.pricesH}</h2>
 <p class="prices-sub">${t.pricesSub}</p>
+<h3 class="price-h" data-one-h hidden>${t.oneH}</h3>
 <div class="price-cards" data-prices aria-live="polite">${skeleton}</div>
+<div data-both hidden>
+<h3 class="price-h">${t.bothH} <span class="price-pill">${t.bothPill}</span></h3>
+<p class="price-h-sub">${t.bothSub}</p>
+<div class="price-cards" data-prices-both></div>
+</div>
 <p class="prices-note" data-prices-note></p>
 <script>(function(){var c=${JSON.stringify(cfg).replace(/</g, "\\u003c")};
 var box=document.querySelector("[data-prices]"),note=document.querySelector("[data-prices-note]"),from=document.querySelector("[data-pro-from]");
@@ -383,12 +394,15 @@ var n=Math.round(p/f*10)/10;if(n>1)td.innerHTML='<b class="more">'+times(n)+"</b
 fetch(c.api,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
 limits(d.limits);
 var plans=(d.plans||[]).filter(function(p){return p.priceUsd;});if(!plans.length)return fail();
-var best=plans.reduce(function(a,p){return (p.discountPercent||0)>(a.discountPercent||0)?p:a;},plans[0]);
-box.innerHTML=plans.map(function(p){var m=p.periodMonths,x=money(p,m),top=p===best&&p.discountPercent;
+function cards(list){var best=list.reduce(function(a,p){return (p.discountPercent||0)>(a.discountPercent||0)?p:a;},list[0]);
+return list.map(function(p){var m=p.periodMonths,x=money(p,m),top=p===best&&p.discountPercent;
 return '<div class="price-card'+(top?' is-best':'')+'">'+(top?'<span class="price-best">'+c.popular+'</span>':'')
 +'<span class="price-period">'+label(m)+'</span><b class="price-all">'+x.all+'</b>'
 +(m>1?'<span class="price-month">'+c.perMonth.replace("{p}",x.month)+'</span>':'<span class="price-month">&nbsp;</span>')
-+(p.discountPercent?'<span class="price-save">'+c.save.replace("{n}",p.discountPercent)+'</span>':'')+'</div>';}).join("");
++(p.discountPercent?'<span class="price-save">'+c.save.replace("{n}",p.discountPercent)+'</span>':'')+'</div>';}).join("");}
+box.innerHTML=cards(plans);
+var both=(d.bothPlans||[]).filter(function(p){return p.priceUsd;});
+if(both.length){document.querySelector("[data-prices-both]").innerHTML=cards(both);document.querySelector("[data-both]").hidden=false;document.querySelector("[data-one-h]").hidden=false;}
 var cheapest=plans.reduce(function(a,p){return Number(p.priceUsd)/p.periodMonths<Number(a.priceUsd)/a.periodMonths?p:a;},plans[0]);
 if(from)from.textContent=c.fromMonth.replace("{p}",money(cheapest,cheapest.periodMonths).month);
 var date=d.rateDate?d.rateDate.split("-").reverse().join("."):"";
@@ -574,7 +588,7 @@ const PRIVACY_ALT = Object.fromEntries(LANGS.map(l => [l, privacyPath(l)]));
 const TERMS_ALT = Object.fromEntries(LANGS.map(l => [l, termsPath(l)]));
 
 /* owner details (only the filled ones) and the public channels the app shows */
-function legalContacts(l) {
+function legalContacts(l, home = homePath(l)) {
   const o = LEGAL.OPERATOR, c = LEGAL.CONTACTS, t = LEGAL.LABELS[l];
   const rows = [];
   if (o.name) rows.push(`<li><b>${t.owner}:</b> ${esc(o.name)}</li>`);
@@ -583,7 +597,7 @@ function legalContacts(l) {
   if (o.email) rows.push(`<li><b>${t.email}:</b> <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></li>`);
   rows.push(`<li><b>Telegram:</b> <a href="https://t.me/${c.telegram}" target="_blank" rel="noopener">@${c.telegram}</a></li>`);
   rows.push(`<li><b>Instagram:</b> <a href="https://www.instagram.com/${c.instagram}/" target="_blank" rel="noopener">@${c.instagram}</a></li>`);
-  rows.push(`<li><b>Web:</b> <a href="${homePath(l)}">${c.website}</a></li>`);
+  rows.push(`<li><b>Web:</b> <a href="${home}">${c.website}</a></li>`);
   const lead = o.name && o.inn && o.address ? "" : `<p>${t.onRequest}</p>`;
   return `${lead}<ul class="legal-contacts">${rows.join("")}</ul><p>${t.reply}</p>`;
 }
@@ -592,15 +606,18 @@ function legalText(s, l) {
   const t = LEGAL.LABELS[l];
   return pageLinks(s, l)
     .replace(/\{\{PRIVACY\}\}/g, `<a href="${privacyPath(l)}">${t.PRIVACY}</a>`)
-    .replace(/\{\{TERMS\}\}/g, `<a href="${termsPath(l)}">${t.TERMS}</a>`);
+    .replace(/\{\{TERMS\}\}/g, `<a href="${termsPath(l)}">${t.TERMS}</a>`)
+    .replace(/\{\{DELETE\}\}/g, `<a href="${deletePath(l)}">${t.DELETE}</a>`);
 }
 
-function legalHTML(t, l) {
+/* games: a Mitti Games document — its own edition date, "Web" leads to its section */
+function legalHTML(t, l, games) {
+  const date = games ? LEGAL.GAMES_UPDATED : LEGAL.UPDATED;
   const block = x => Array.isArray(x)
     ? `<ul>${x.map(li => `<li>${legalText(li, l)}</li>`).join("")}</ul>`
-    : x === "{{CONTACTS}}" ? legalContacts(l) : `<p>${legalText(x, l)}</p>`;
+    : x === "{{CONTACTS}}" ? legalContacts(l, games ? gamesPath(l) : homePath(l)) : `<p>${legalText(x, l)}</p>`;
   return `<div class="legal">
-<p class="legal-date">${t.updated}: <time datetime="${LEGAL.UPDATED}">${fmtDate(LEGAL.UPDATED, l)}</time></p>
+<p class="legal-date">${t.updated}: <time datetime="${date}">${fmtDate(date, l)}</time></p>
 <nav class="legal-toc" aria-label="${t.toc}"><b>${t.toc}</b><ol>${t.sections.map(s => `<li><a href="#${s.id}">${s.h.replace(/^\d+\.\s*/, "")}</a></li>`).join("")}</ol></nav>
 ${t.sections.map(s => `<section class="legal-sec" id="${s.id}"><h2>${s.h}</h2>${s.body.map(block).join("")}</section>`).join("\n")}
 </div>`;
@@ -632,7 +649,7 @@ for (const [page, alts, icon] of [["privacy", PRIVACY_ALT, "lock"], ["terms", TE
  * The same text for the app's consent screen (Mitti GO app, C65): /{lang}/terms/app/, /{lang}/privacy/app/ — no header,
  * footer, analytics or tracking (the policy promises none in the app), not indexed. ?theme=light|dark follows the app.
  */
-function legalAppPage(t, l) {
+function legalAppPage(t, l, games) {
   return `<!doctype html>
 <html lang="${l}">
 <head>
@@ -644,10 +661,10 @@ function legalAppPage(t, l) {
 ${fontPreloads(l).map(f => `<link rel="preload" href="${fontURL(f)}" as="font" type="font/woff2" crossorigin>`).join("\n")}
 <link rel="stylesheet" href="/assets/css/styles.css?v=${BUILD_ID}">
 </head>
-<body data-page="legal-app" class="legal-app">
+<body data-page="legal-app" class="legal-app${games ? " games" : ""}">
 <main class="info-page"><div class="wrap">
 <h1>${esc(t.h1)}</h1>
-${legalHTML(t, l)}
+${legalHTML(t, l, games)}
 </div></main>
 </body>
 </html>`;
@@ -655,6 +672,84 @@ ${legalHTML(t, l)}
 
 /* The documents' edition, read by the app: a new one asks the parent to accept again before the next sign-in (C65). */
 write("legal-version.json", JSON.stringify({ version: LEGAL.UPDATED }) + "\n");
+
+/* ---------- Mitti Games: /{lang}/games/ and its documents (texts in src/games.js and src/legal.js, HTML in src/games-lib.js) ---------- */
+const gamesTpl = read("src/templates/games.html");
+const langAlt = f => Object.fromEntries(LANGS.map(l => [l, f(l)]));
+const GAMES_ALT = langAlt(gamesPath);
+const GAMES_PRIVACY_ALT = langAlt(gamesPrivacyPath);
+const GAMES_TERMS_ALT = langAlt(gamesTermsPath);
+const DELETE_ALT = langAlt(deletePath);
+const GAMES_APP = { "@type": "MobileApplication", "@id": SITE + "/#mitti-games", name: "Mitti Games" };
+
+/* o: { page, t (title, desc, h1), jsonld, content } */
+function gamesPage(l, alts, o) {
+  const h = fill(gamesTpl, {
+    LANG: l, PAGE: o.page,
+    HEAD: head({ lang: l, title: o.t.title, desc: o.t.desc, canonical: alts[l], alternates: alts, xdefault: alts.ru, image: "/assets/og/mitti-games.jpg", imageAlt: "Mitti Games",
+      siteName: "Mitti Games", themeColor: "#6D3FE0", jsonld: o.jsonld }),
+    HEADER: GL.headerHTML(l, langNav(l, alts)),
+    CONTENT: o.content,
+    FOOTER: GL.footerHTML(l, alts)
+  });
+  write(alts[l].slice(1) + "index.html", sizeImages(h));
+}
+
+for (const l of LANGS) {
+  const t = GL.G[l], url = abs(gamesPath(l));
+  const faq = GL.faqItems(l);
+  const items = [{ name: L[l].home, href: homePath(l) }, { name: "Mitti Games", href: gamesPath(l) }];
+  gamesPage(l, GAMES_ALT, {
+    page: "games", t,
+    jsonld: [
+      { "@context": "https://schema.org", "@graph": [
+        ORG,
+        { "@type": "WebPage", "@id": url + "#webpage", url, name: t.title, description: t.desc, inLanguage: l, isPartOf: { "@id": SITE + "/#website" }, about: { "@id": GAMES_APP["@id"] } },
+        { ...GAMES_APP, applicationCategory: "EducationalApplication", operatingSystem: "Android", description: t.desc, inLanguage: LANGS, url, image: SITE + "/assets/og/mitti-games.jpg", publisher: { "@id": ORG["@id"] } }
+      ] },
+      breadcrumbLD(items),
+      qaLD(faq, l)
+    ],
+    content: GL.pageHTML(l, { qa: qaHTML(faq, l), prices: GL.pricesHTML(t, PAGES.pricing[l], PRICES_API) })
+  });
+
+  for (const [key, alts] of [["gamesPrivacy", GAMES_PRIVACY_ALT], ["gamesTerms", GAMES_TERMS_ALT]]) {
+    const d = LEGAL[key][l];
+    const trail = items.concat({ name: d.crumb, href: alts[l] });
+    gamesPage(l, alts, {
+      page: "games-legal", t: d,
+      jsonld: [
+        { "@context": "https://schema.org", "@type": "WebPage", "@id": abs(alts[l]) + "#webpage", url: abs(alts[l]), name: d.title, description: d.desc, inLanguage: l, dateModified: LEGAL.GAMES_UPDATED, isPartOf: { "@id": SITE + "/#website" }, about: GAMES_APP, publisher: ORG },
+        breadcrumbLD(trail)
+      ],
+      content: `<section class="info-page"><div class="wrap">
+${crumbs(l, trail)}
+<div class="sec-head info-head"><span class="eyebrow"><span class="ms">${key === "gamesPrivacy" ? "lock" : "gavel"}</span><span>${esc(d.eyebrow)}</span></span><h1>${esc(d.h1)}</h1><p class="lede">${esc(d.lede)}</p></div>
+${legalHTML(d, l, true)}
+</div></section>`
+    });
+    write(alts[l].slice(1) + "app/index.html", legalAppPage(d, l, true));
+  }
+}
+/* its own edition: accepting the Mitti Games documents never depends on the Mitti GO ones */
+write("games/legal-version.json", JSON.stringify({ version: LEGAL.GAMES_UPDATED }) + "\n");
+
+/* ---------- /{lang}/delete-account/: one account for both apps ---------- */
+for (const l of LANGS) {
+  const t = GL.DEL[l];
+  const items = [{ name: L[l].home, href: homePath(l) }, { name: t.crumb, href: deletePath(l) }];
+  const h = fill(pageTpl, {
+    LANG: l, PAGE: "delete-account", ICON: "account_circle",
+    HEAD: head({ lang: l, title: t.title, desc: t.desc, canonical: deletePath(l), alternates: DELETE_ALT, xdefault: DELETE_ALT.ru, image: "/assets/og/mitti-go.jpg", imageAlt: t.h1,
+      jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", "@id": abs(deletePath(l)) + "#webpage", url: abs(deletePath(l)), name: t.title, description: t.desc, inLanguage: l, isPartOf: { "@id": SITE + "/#website" }, publisher: ORG }, breadcrumbLD(items)] }),
+    HEADER: siteHeader(l, DELETE_ALT, ""),
+    CRUMBS: crumbs(l, items),
+    EYEBROW: esc(t.eyebrow), H1: esc(t.h1), LEDE: esc(t.lede),
+    CONTENT: GL.deleteHTML(l, LEGAL.OPERATOR.email),
+    FOOTER: footerHTML(l, POSTS, DELETE_ALT)
+  });
+  write(`${l}/delete-account/index.html`, sizeImages(h));
+}
 
 /* ---------- root: x-default language chooser ---------- */
 const CHOOSER = {
@@ -792,6 +887,10 @@ for (const l of LANGS) entries.push(urlEntry(howPath(l), HOW_ALT, HOW_ALT.ru, TO
 for (const l of LANGS) entries.push(urlEntry(missionPath(l), MISSION_ALT, MISSION_ALT.ru, TODAY, "0.6"));
 for (const l of LANGS) entries.push(urlEntry(privacyPath(l), PRIVACY_ALT, PRIVACY_ALT.ru, LEGAL.UPDATED, "0.3"));
 for (const l of LANGS) entries.push(urlEntry(termsPath(l), TERMS_ALT, TERMS_ALT.ru, LEGAL.UPDATED, "0.3"));
+for (const l of LANGS) entries.push(urlEntry(gamesPath(l), GAMES_ALT, GAMES_ALT.ru, TODAY, "0.9"));
+for (const l of LANGS) entries.push(urlEntry(gamesPrivacyPath(l), GAMES_PRIVACY_ALT, GAMES_PRIVACY_ALT.ru, LEGAL.GAMES_UPDATED, "0.3"));
+for (const l of LANGS) entries.push(urlEntry(gamesTermsPath(l), GAMES_TERMS_ALT, GAMES_TERMS_ALT.ru, LEGAL.GAMES_UPDATED, "0.3"));
+for (const l of LANGS) entries.push(urlEntry(deletePath(l), DELETE_ALT, DELETE_ALT.ru, TODAY, "0.3"));
 for (const l of LANGS) entries.push(urlEntry(blogPath(l), BLOG_ALT, "/ru/blog/", newest, "0.8"));
 for (const p of POSTS) {
   const alts = Object.fromEntries(LANGS.map(l => [l, postPath(p, l)]));

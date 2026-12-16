@@ -582,14 +582,368 @@ en: {
 }
 };
 
+/* ================================================================ Mitti Games: privacy and terms
+   Documents of their own (owner's brief, 2026-12-16) at /{lang}/games/privacy/ and /{lang}/games/terms/, with their own edition
+   date, so a change here never asks Mitti GO parents to accept again. OPERATOR, CONTACTS and the section format are shared.
+   Ads: the app has none yet. When it gets them, rewrite the "ads" section (network, what it receives, link to its policy),
+   add the network to "share" and raise GAMES_UPDATED. Analytics in the app: describe it in "server" before the release.
+   {{DELETE}} → /{lang}/delete-account/ */
+const GAMES_UPDATED = "2026-12-16";
+
+/* A section that reads the same in both apps, taken from the Mitti GO document: the company there is "Mitti". */
+const named = x => Array.isArray(x) ? x.map(named) : x.replace(/Mitti GO/g, "Mitti");
+const shared = (doc, l, id, edit = b => b) => {
+  const s = doc[l].sections.find(x => x.id === id);
+  return { id, h: s.h, body: edit(named(s.body)) };
+};
+/* the rules without the last line, which is about YouTube */
+const noYouTubeRule = ([list]) => [list.slice(0, -1).map((s, i, all) => i === all.length - 1 ? s.replace(/;$/, ".") : s)];
+
+const gamesPrivacy = {
+ru: {
+  title: "Политика конфиденциальности Mitti Games",
+  desc: "Какие данные обрабатывает Mitti Games: прогресс и время игры остаются на устройстве, профиля у ребёнка нет, аккаунт Google необязателен. Реклама, оплата, удаление данных.",
+  crumb: "Политика конфиденциальности", eyebrow: "Документы", h1: "Политика конфиденциальности Mitti Games",
+  lede: "Mitti Games — игры для детей, поэтому данных мы берём как можно меньше. Здесь по пунктам: что остаётся на устройстве, что получает наш сервер и зачем.",
+  updated: "Действует с", toc: "Содержание",
+  sections: [
+    { id: "about", h: "1. О чём этот документ", body: [
+      "Политика описывает, как обрабатываются данные в приложении Mitti Games и в разделе Mitti Games на сайте mitti-go.uz. У приложения Mitti GO своя политика. Документ составлен в соответствии с Законом Республики Узбекистан «О персональных данных» и правилами Google Play."
+    ]},
+    { id: "short", h: "2. Коротко о главном", body: [[
+      "У ребёнка нет профиля: мы не спрашиваем имя, фото и дату рождения.",
+      "Прогресс в играх и время игры хранятся только на устройстве.",
+      "Аккаунт Google необязателен, его подключает родитель.",
+      "Приложение не запрашивает микрофон, камеру, геолокацию и контакты.",
+      "Мы не продаём данные."
+    ]]},
+    { id: "device", h: "3. Что хранится только на устройстве", body: [
+      [
+        "выбранный возраст (например, 4–6 лет), язык, звук, скрытые игры, настройки экранного времени;",
+        "уровни, звёзды и время игры;",
+        "PIN, если вы его включили, и счётчик неверных попыток — в защищённом хранилище."
+      ],
+      "Удаление приложения удаляет эти данные."
+    ]},
+    { id: "server", h: "4. Что получает наш сервер", body: [
+      [
+        "<b>Запрос цен.</b> Приложение запрашивает общий список цен Pro. Сведений о семье в этом запросе нет.",
+        "<b>Аккаунт Google, если вы его подключили:</b> идентификатор Google, адрес почты, имя, даты создания и последнего входа, принятая редакция документов. Аккаунт общий с Mitti GO.",
+        "<b>Тариф:</b> статус Pro, для каких он приложений и до какого числа, активации промокодов и пробного периода, история изменений Pro. Отметка о пробном периоде хранится в виде хешей и остаётся после удаления аккаунта, чтобы период нельзя было получить повторно.",
+        "<b>Обращения в поддержку, если вы нам пишете:</b> ваш адрес и текст обращения.",
+        "<b>IP-адрес:</b> сервер видит его при каждом запросе и использует, чтобы ограничить частоту запросов. В базе данных он не сохраняется."
+      ],
+      "Прогресс, выбранный возраст, время игры и PIN сервер не получает."
+    ]},
+    { id: "ads", h: "5. Реклама", body: [
+      "В текущей версии рекламы нет, рекламных библиотек в приложении тоже нет. Если в бесплатной версии появится реклама, мы заранее обновим этот раздел и назовём рекламную сеть."
+    ]},
+    { id: "children", h: "6. Дети", body: [
+      "Игры рассчитаны на детей 2–7 лет, а устанавливает и настраивает приложение взрослый. Ребёнок не создаёт аккаунт и не вводит личные данные. В детской части нет чатов, покупок, входа в аккаунт и внешних ссылок, размещённых нами. Если вы считаете, что мы по ошибке получили данные ребёнка, напишите нам, и мы их удалим."
+    ]},
+    { id: "payments", h: "7. Оплата", body: [
+      "Pro покупает взрослый через Google Play. Оплату принимает магазин. Мы получаем только сведения о покупке и сроке. Данные карты мы не видим и не храним."
+    ]},
+    { id: "purposes", h: "8. Зачем мы обрабатываем данные", body: [
+      "Чтобы подключить Pro и восстановить PIN, отвечать на обращения, защищать сервис от злоупотреблений, хранить подтверждение принятых документов и выполнять требования закона."
+    ]},
+    { id: "share", h: "9. Кому передаются данные", body: [[
+      "Google — для входа и оплаты через Google Play;",
+      "хостинг-провайдеру в Республике Узбекистан, где работает наш сервер;",
+      "государственным органам — только по требованию закона."
+    ]]},
+    { id: "retention", h: "10. Сколько хранятся данные", body: [[
+      "аккаунт — пока вы его не удалите;",
+      "запись об удалённом аккаунте и история Pro (почта, имя, даты, срок оставшегося Pro) — 5 лет после удаления, чтобы вернуть оставшийся Pro при повторном входе и разбирать обращения;",
+      "обращения — пока нужны для ответа, по вашей просьбе удалим раньше;",
+      "отметка о пробном периоде — бессрочно, в виде хешей;",
+      "документы по платежам — сколько требует закон."
+    ]]},
+    { id: "rights", h: "11. Ваши права и удаление данных", body: [
+      "Вы можете узнать, какие данные о вас мы храним, исправить их, удалить или отозвать согласие. Как удалить аккаунт, написано на странице {{DELETE}}. Данные на устройстве удаляются вместе с приложением."
+    ]},
+    { id: "security", h: "12. Безопасность", body: [
+      "Мы защищаем данные организационными и техническими мерами: соединение с сервером зашифровано, ключи доступа и коды защищены, PIN не покидает устройство. Если мы узнаем об утечке, которая касается вас, мы сообщим об этом."
+    ]},
+    shared(privacy, "ru", "changes"), shared(privacy, "ru", "contacts")
+  ]
+},
+
+uz: {
+  title: "Mitti Games maxfiylik siyosati",
+  desc: "Mitti Games qanday ma’lumotlarni qayta ishlaydi: natijalar va o‘yin vaqti qurilmada qoladi, bolaning profili yo‘q, Google akkaunti majburiy emas. Reklama, to‘lov, ma’lumotlarni o‘chirish.",
+  crumb: "Maxfiylik siyosati", eyebrow: "Hujjatlar", h1: "Mitti Games maxfiylik siyosati",
+  lede: "Mitti Games — bolalar uchun o‘yinlar, shuning uchun imkon qadar kam ma’lumot olamiz. Bu yerda bandma-band: qurilmada nima qoladi, serverimiz nimani oladi va nima uchun.",
+  updated: "Amal qiladi", toc: "Mundarija",
+  sections: [
+    { id: "about", h: "1. Hujjat nima haqida", body: [
+      "Siyosat Mitti Games ilovasida va mitti-go.uz saytining Mitti Games bo‘limida ma’lumotlar qanday qayta ishlanishini tushuntiradi. Mitti GO ilovasining o‘z siyosati bor. Hujjat O‘zbekiston Respublikasining «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonuni va Google Play qoidalariga muvofiq tuzilgan."
+    ]},
+    { id: "short", h: "2. Qisqacha", body: [[
+      "Bolaning profili yo‘q: ism, surat va tug‘ilgan sanani so‘ramaymiz.",
+      "O‘yinlardagi natijalar va o‘yin vaqti faqat qurilmada saqlanadi.",
+      "Google akkaunti majburiy emas, uni ota-ona ulaydi.",
+      "Ilova mikrofon, kamera, joylashuv va kontaktlarga ruxsat so‘ramaydi.",
+      "Biz ma’lumotlarni sotmaymiz."
+    ]]},
+    { id: "device", h: "3. Faqat qurilmada saqlanadigan ma’lumotlar", body: [
+      [
+        "tanlangan yosh (masalan, 4–6 yosh), til, ovoz, yashirilgan o‘yinlar, ekran vaqti sozlamalari;",
+        "darajalar, yulduzlar va o‘yin vaqti;",
+        "PIN (yoqqan bo‘lsangiz) va noto‘g‘ri urinishlar hisoblagichi — himoyalangan xotirada."
+      ],
+      "Ilovani o‘chirish bu ma’lumotlarni o‘chiradi."
+    ]},
+    { id: "server", h: "4. Serverimiz nimani oladi", body: [
+      [
+        "<b>Narxlar so‘rovi.</b> Ilova Pro narxlarining umumiy ro‘yxatini so‘raydi. Bu so‘rovda oila haqida ma’lumot yo‘q.",
+        "<b>Google akkaunti, agar ulagan bo‘lsangiz:</b> Google identifikatori, elektron pochta manzili, ism, akkaunt yaratilgan va oxirgi marta kirilgan sana, hujjatlarning qabul qilingan tahriri. Akkaunt Mitti GO bilan umumiy.",
+        "<b>Tarif:</b> Pro holati, u qaysi ilovalar uchun va qaysi sanagacha amal qilishi, promokod va sinov muddati faollashtirilishi, Pro o‘zgarishlari tarixi. Sinov muddati haqidagi belgi xesh ko‘rinishida saqlanadi va uni qayta olib bo‘lmasligi uchun akkaunt o‘chirilgandan keyin ham qoladi.",
+        "<b>Qo‘llab-quvvatlashga murojaatlar, agar bizga yozsangiz:</b> manzilingiz va murojaat matni.",
+        "<b>IP-manzil:</b> server uni har bir so‘rovda ko‘radi va so‘rovlar tezligini cheklash uchun ishlatadi. U ma’lumotlar bazasida saqlanmaydi."
+      ],
+      "Server natijalar, tanlangan yosh, o‘yin vaqti va PINni olmaydi."
+    ]},
+    { id: "ads", h: "5. Reklama", body: [
+      "Joriy versiyada reklama yo‘q, ilovada reklama kutubxonalari ham yo‘q. Bepul versiyada reklama paydo bo‘ladigan bo‘lsa, bu bo‘limni oldindan yangilaymiz va reklama tarmog‘ini aytamiz."
+    ]},
+    { id: "children", h: "6. Bolalar", body: [
+      "O‘yinlar 2–7 yoshli bolalarga mo‘ljallangan, ilovani esa kattalar o‘rnatadi va sozlaydi. Bola akkaunt yaratmaydi va shaxsiy ma’lumot kiritmaydi. Bolalar qismida chatlar, xaridlar, akkauntga kirish va biz joylashtirgan tashqi havolalar yo‘q. Agar bola ma’lumotlarini xato bilan olgan deb hisoblasangiz, bizga yozing — o‘chirib tashlaymiz."
+    ]},
+    { id: "payments", h: "7. To‘lov", body: [
+      "Pro’ni katta yoshli shaxs Google Play orqali sotib oladi. To‘lovni do‘kon qabul qiladi. Biz faqat xarid va muddat haqidagi ma’lumotni olamiz. Karta ma’lumotlarini ko‘rmaymiz va saqlamaymiz."
+    ]},
+    { id: "purposes", h: "8. Ma’lumotlarni nima uchun qayta ishlaymiz", body: [
+      "Pro’ni ulash va PINni tiklash, murojaatlarga javob berish, xizmatni suiiste’moldan himoya qilish, hujjatlar qabul qilingani tasdig‘ini saqlash va qonun talablarini bajarish uchun."
+    ]},
+    { id: "share", h: "9. Ma’lumotlar kimga beriladi", body: [[
+      "Google — akkauntga kirish va Google Play orqali to‘lov uchun;",
+      "serverimiz ishlaydigan O‘zbekiston Respublikasidagi xosting provayderi;",
+      "davlat organlari — faqat qonun talab qilganda."
+    ]]},
+    { id: "retention", h: "10. Ma’lumotlar qancha saqlanadi", body: [[
+      "akkaunt — uni o‘chirguningizcha;",
+      "o‘chirilgan akkaunt haqidagi yozuv va Pro tarixi (pochta, ism, sanalar, qolgan Pro muddati) — o‘chirilgandan keyin 5 yil: qayta kirganda qolgan Pro’ni qaytarish va murojaatlarni ko‘rib chiqish uchun;",
+      "murojaatlar — javob berish uchun kerak bo‘lguncha, so‘rovingiz bo‘yicha oldinroq o‘chiramiz;",
+      "sinov muddati haqidagi belgi — muddatsiz, xesh ko‘rinishida;",
+      "to‘lov hujjatlari — qonun talab qilgan muddat davomida."
+    ]]},
+    { id: "rights", h: "11. Huquqlaringiz va ma’lumotlarni o‘chirish", body: [
+      "Siz haqingizda qanday ma’lumotlar saqlanayotganini bilish, ularni tuzatish yoki o‘chirish va roziligingizni qaytarib olish huquqiga egasiz. Akkauntni qanday o‘chirish {{DELETE}} sahifasida yozilgan. Qurilmadagi ma’lumotlar ilova bilan birga o‘chadi."
+    ]},
+    { id: "security", h: "12. Xavfsizlik", body: [
+      "Ma’lumotlarni tashkiliy va texnik choralar bilan himoya qilamiz: server bilan aloqa shifrlangan, kirish kalitlari va kodlar himoyalangan, PIN qurilmadan chiqmaydi. Agar sizga tegishli ma’lumotlar sizib chiqqanini bilsak, sizga xabar beramiz."
+    ]},
+    shared(privacy, "uz", "changes"), shared(privacy, "uz", "contacts")
+  ]
+},
+
+en: {
+  title: "Mitti Games Privacy Policy",
+  desc: "What data Mitti Games handles: progress and play time stay on the device, the child has no profile, a Google account is optional. Ads, payments, deleting data.",
+  crumb: "Privacy Policy", eyebrow: "Legal", h1: "Mitti Games Privacy Policy",
+  lede: "Mitti Games is made for children, so we take as little data as possible. Here it is, point by point: what stays on the device, what our server receives and why.",
+  updated: "Effective from", toc: "Contents",
+  sections: [
+    { id: "about", h: "1. What this document covers", body: [
+      "This policy explains how data is handled in the Mitti Games app and in the Mitti Games section of the mitti-go.uz website. The Mitti GO app has its own policy. The document follows the Law of the Republic of Uzbekistan “On Personal Data” and the rules of Google Play."
+    ]},
+    { id: "short", h: "2. In short", body: [[
+      "The child has no profile: we don't ask for a name, photo or date of birth.",
+      "Game progress and play time are kept on the device only.",
+      "A Google account is optional, and it is the parent who connects it.",
+      "The app doesn't ask for the microphone, camera, location or contacts.",
+      "We don't sell data."
+    ]]},
+    { id: "device", h: "3. What stays on the device only", body: [
+      [
+        "the chosen age (for example, 4–6), language, sound, hidden games and Screen Time settings;",
+        "levels, stars and play time;",
+        "the PIN, if you turned it on, and the wrong-attempt counter — in secure storage."
+      ],
+      "Uninstalling the app deletes this data."
+    ]},
+    { id: "server", h: "4. What our server receives", body: [
+      [
+        "<b>A price request.</b> The app asks for the general list of Pro prices. This request contains nothing about your family.",
+        "<b>Your Google account, if you connected it:</b> your Google ID, e-mail address, name, the dates the account was created and last signed in, and the edition of the documents you accepted. The account is shared with Mitti GO.",
+        "<b>Your plan:</b> Pro status, which apps it covers and until when, promo-code and trial activations, and the history of Pro changes. The trial mark is kept as hashes and stays after the account is deleted, so the trial can't be taken again.",
+        "<b>Support requests, if you write to us:</b> your address and the text of the request.",
+        "<b>IP address:</b> the server sees it with every request and uses it to limit how often requests are made. It is not stored in the database."
+      ],
+      "The server doesn't receive progress, the chosen age, play time or the PIN."
+    ]},
+    { id: "ads", h: "5. Ads", body: [
+      "The current version has no ads, and the app contains no advertising libraries. If ads come to the free version, we will update this section beforehand and name the ad network."
+    ]},
+    { id: "children", h: "6. Children", body: [
+      "The games are made for children aged 2–7, while an adult installs and sets up the app. The child creates no account and enters no personal data. The children's part has no chats, purchases, sign-in or external links placed by us. If you believe we received a child's data by mistake, write to us and we will delete it."
+    ]},
+    { id: "payments", h: "7. Payments", body: [
+      "Pro is bought by an adult through Google Play. The store takes the payment. We receive only the purchase and its period. We never see or store card details."
+    ]},
+    { id: "purposes", h: "8. Why we process data", body: [
+      "To connect Pro and recover the PIN, answer requests, protect the service from abuse, keep a record of the documents you accepted and meet legal duties."
+    ]},
+    { id: "share", h: "9. Who receives data", body: [[
+      "Google — for sign-in and payment through Google Play;",
+      "the hosting provider in the Republic of Uzbekistan where our server runs;",
+      "public authorities — only when the law requires it."
+    ]]},
+    { id: "retention", h: "10. How long data is kept", body: [[
+      "your account — until you delete it;",
+      "a record of the deleted account and its Pro history (e-mail address, name, dates, how much Pro was left) — 5 years after the deletion, to bring back the remaining Pro if you sign in again and to handle support requests;",
+      "support requests — as long as they are needed for a reply; we delete them earlier on request;",
+      "the trial mark — without a time limit, as hashes;",
+      "payment records — as long as the law requires."
+    ]]},
+    { id: "rights", h: "11. Your rights and deleting data", body: [
+      "You can ask what data we hold about you, correct or delete it, and withdraw your consent. How to delete the account is explained on the {{DELETE}} page. Data on the device is deleted together with the app."
+    ]},
+    { id: "security", h: "12. Security", body: [
+      "We protect data with organisational and technical measures: the connection to the server is encrypted, access keys and codes are protected, and the PIN never leaves the device. If we learn of a breach that affects you, we will tell you."
+    ]},
+    shared(privacy, "en", "changes"), shared(privacy, "en", "contacts")
+  ]
+}
+};
+
+const gamesTerms = {
+ru: {
+  title: "Условия использования Mitti Games",
+  desc: "Условия использования Mitti Games: что делает приложение и взрослый, PIN и аккаунт, бесплатная версия и Pro, реклама, оплата через Google Play, промокоды.",
+  crumb: "Условия использования", eyebrow: "Документы", h1: "Условия использования Mitti Games",
+  lede: "Правила, по которым работает Mitti Games: что делает приложение, за что отвечает взрослый и как устроены Pro, реклама и оплата.",
+  updated: "Действует с", toc: "Содержание",
+  sections: [
+    { id: "accept", h: "1. Принятие условий", body: [
+      "Эти условия — соглашение между вами и Mitti об использовании приложения Mitti Games. Принимать их может только взрослый (18 лет и старше): родитель, законный представитель или другой взрослый, который настраивает приложение для ребёнка. У приложения Mitti GO свои условия."
+    ]},
+    { id: "service", h: "2. Что такое Mitti Games", body: [
+      "Приложение с короткими развивающими играми для детей 2–7 лет. Уровни зависят от возраста, который выбрал родитель. Игры помогают заниматься, но не заменяют педагога, врача или обучение и не гарантируют результат."
+    ]},
+    { id: "parent", h: "3. Что делает взрослый", body: [
+      "Выбирает возраст и игры, следит за временем игры, держит PIN в секрете, если включил его, и нажимает «Готово», прежде чем отдать устройство ребёнку."
+    ]},
+    { id: "pin", h: "4. PIN и аккаунт", body: [
+      "PIN необязателен и хранится только на устройстве. Если аккаунт не подключён, забытый PIN сбрасывается только переустановкой приложения, при этом прогресс удаляется. Аккаунт Google общий с Mitti GO, он нужен для Pro."
+    ]},
+    { id: "plans", h: "5. Бесплатная версия и Pro", body: [[
+      "<b>Бесплатно:</b> все игры, первые 15 уровней каждой. В бесплатной версии может показываться реклама.",
+      "<b>Pro:</b> все уровни, экранное время, без рекламы.",
+      "Pro продаётся для одного приложения или для двух сразу. Что входит в покупку и сколько она стоит, показано до оплаты.",
+      "<b>Пробный период</b> — 7 дней, один раз на аккаунт Google. Он открывает Pro в обоих приложениях, ничего не списывает и сам не продлевается.",
+      "Когда Pro заканчивается, прогресс не удаляется."
+    ]]},
+    { id: "ads", h: "6. Реклама", body: [
+      "Реклама показывается только в бесплатной версии. Она неперсонализированная и отбирается как подходящая для детей. За товары и сайты рекламодателей отвечают сами рекламодатели. О неподходящей рекламе напишите нам."
+    ]},
+    shared(terms, "ru", "payments", b => b.concat("Подписку отменяют в том магазине, где её оформили. Удаление приложения или аккаунта подписку не отменяет.")),
+    shared(terms, "ru", "promo", b => b.concat("Промокод открывает Pro в Mitti Games и Mitti GO.")),
+    shared(terms, "ru", "rules", noYouTubeRule),
+    { id: "ip", h: "10. Интеллектуальная собственность", body: [
+      "Приложение, игры, дизайн и маскот принадлежат Mitti. Часть картинок и звуков создана другими авторами и используется по их лицензиям. Вы получаете личное неисключительное право пользоваться приложением для своей семьи."
+    ]},
+    { id: "liability", h: "11. Ответственность", body: [
+      "Приложение предоставляется «как есть». Права потребителя, которые нельзя ограничить по закону, сохраняются."
+    ]},
+    shared(terms, "ru", "end"), shared(terms, "ru", "law"), shared(terms, "ru", "changes"), shared(terms, "ru", "contacts")
+  ]
+},
+
+uz: {
+  title: "Mitti Games foydalanish shartlari",
+  desc: "Mitti Games foydalanish shartlari: ilova va kattalar nima qiladi, PIN va akkaunt, bepul versiya va Pro, reklama, Google Play orqali to‘lov, promokodlar.",
+  crumb: "Foydalanish shartlari", eyebrow: "Hujjatlar", h1: "Mitti Games foydalanish shartlari",
+  lede: "Mitti Games qaysi qoidalar asosida ishlaydi: ilova nima qiladi, kattalar nimaga javob beradi, Pro, reklama va to‘lov qanday ishlaydi.",
+  updated: "Amal qiladi", toc: "Mundarija",
+  sections: [
+    { id: "accept", h: "1. Shartlarni qabul qilish", body: [
+      "Ushbu shartlar — Mitti Games ilovasidan foydalanish bo‘yicha siz bilan Mitti o‘rtasidagi kelishuv. Ularni faqat kattalar (18 yosh va undan katta) qabul qilishi mumkin: ota-ona, qonuniy vakil yoki ilovani bola uchun sozlayotgan boshqa katta yoshli shaxs. Mitti GO ilovasining o‘z shartlari bor."
+    ]},
+    { id: "service", h: "2. Mitti Games nima", body: [
+      "2–7 yoshli bolalar uchun qisqa rivojlantiruvchi o‘yinlar ilovasi. Darajalar ota-ona tanlagan yoshga bog‘liq. O‘yinlar shug‘ullanishga yordam beradi, lekin pedagog, shifokor yoki ta’lim o‘rnini bosmaydi va natijani kafolatlamaydi."
+    ]},
+    { id: "parent", h: "3. Kattalar nima qiladi", body: [
+      "Yosh va o‘yinlarni tanlaydi, o‘yin vaqtini kuzatadi, PINni yoqqan bo‘lsa, uni sir saqlaydi va qurilmani bolaga berishdan oldin «Tayyor» tugmasini bosadi."
+    ]},
+    { id: "pin", h: "4. PIN va akkaunt", body: [
+      "PIN majburiy emas va faqat qurilmada saqlanadi. Akkaunt ulanmagan bo‘lsa, unutilgan PINni faqat ilovani qayta o‘rnatib tiklash mumkin, bunda natijalar o‘chadi. Google akkaunti Mitti GO bilan umumiy, u Pro uchun kerak."
+    ]},
+    { id: "plans", h: "5. Bepul versiya va Pro", body: [[
+      "<b>Bepul:</b> barcha o‘yinlar, har birining dastlabki 15 ta darajasi. Bepul versiyada reklama ko‘rsatilishi mumkin.",
+      "<b>Pro:</b> barcha darajalar, ekran vaqti, reklamasiz.",
+      "Pro bitta ilova yoki birdaniga ikkala ilova uchun sotiladi. Xaridga nima kirishi va narxi to‘lovdan oldin ko‘rsatiladi.",
+      "<b>Sinov muddati</b> — 7 kun, Google akkaunti uchun bir marta. U ikkala ilovada Pro’ni ochadi, hech narsa yechilmaydi va o‘zi uzaytirilmaydi.",
+      "Pro tugaganda natijalar o‘chirilmaydi."
+    ]]},
+    { id: "ads", h: "6. Reklama", body: [
+      "Reklama faqat bepul versiyada ko‘rsatiladi. U shaxsga moslashtirilmagan va bolalarga mosligi bo‘yicha tanlanadi. Reklama beruvchilarning tovarlari va saytlari uchun ularning o‘zlari javob beradi. Nomaqbul reklama haqida bizga yozing."
+    ]},
+    shared(terms, "uz", "payments", b => b.concat("Obuna qaysi do‘konda rasmiylashtirilgan bo‘lsa, o‘sha do‘konda bekor qilinadi. Ilova yoki akkauntni o‘chirish obunani bekor qilmaydi.")),
+    shared(terms, "uz", "promo", b => b.concat("Promokod Mitti Games va Mitti GO’da Pro’ni ochadi.")),
+    shared(terms, "uz", "rules", noYouTubeRule),
+    { id: "ip", h: "10. Intellektual mulk", body: [
+      "Ilova, o‘yinlar, dizayn va maskot Mitti’ga tegishli. Rasm va tovushlarning bir qismi boshqa mualliflar tomonidan yaratilgan va ularning litsenziyalari asosida ishlatiladi. Siz ilovadan oilangiz uchun foydalanish bo‘yicha shaxsiy, mutlaq bo‘lmagan huquqni olasiz."
+    ]},
+    { id: "liability", h: "11. Javobgarlik", body: [
+      "Ilova «boricha» taqdim etiladi. Qonunga ko‘ra cheklab bo‘lmaydigan iste’molchi huquqlari saqlanib qoladi."
+    ]},
+    shared(terms, "uz", "end"), shared(terms, "uz", "law"), shared(terms, "uz", "changes"), shared(terms, "uz", "contacts")
+  ]
+},
+
+en: {
+  title: "Mitti Games Terms of Use",
+  desc: "Mitti Games Terms of Use: what the app and the adult do, the PIN and account, the free version and Pro, ads, payment through Google Play, promo codes.",
+  crumb: "Terms of Use", eyebrow: "Legal", h1: "Mitti Games Terms of Use",
+  lede: "The rules Mitti Games works by: what the app does, what the adult is responsible for, and how Pro, ads and payments work.",
+  updated: "Effective from", toc: "Contents",
+  sections: [
+    { id: "accept", h: "1. Accepting these terms", body: [
+      "These terms are an agreement between you and Mitti on using the Mitti Games app. Only an adult (18 or older) may accept them: a parent, legal guardian or another adult who sets the app up for a child. The Mitti GO app has its own terms."
+    ]},
+    { id: "service", h: "2. What Mitti Games is", body: [
+      "An app with short learning games for children aged 2–7. The levels depend on the age the parent chose. The games help with learning, but they don't replace a teacher, a doctor or schooling and don't guarantee a result."
+    ]},
+    { id: "parent", h: "3. The adult's part", body: [
+      "The adult chooses the age and the games, keeps an eye on play time, keeps the PIN secret if it is on, and presses Done before handing the device to the child."
+    ]},
+    { id: "pin", h: "4. PIN and account", body: [
+      "The PIN is optional and stored only on the device. Without a connected account, a forgotten PIN can only be reset by reinstalling the app, which deletes the progress. The Google account is shared with Mitti GO and is needed for Pro."
+    ]},
+    { id: "plans", h: "5. The free version and Pro", body: [[
+      "<b>Free:</b> all games, the first 15 levels of each. The free version may show ads.",
+      "<b>Pro:</b> all levels, Screen Time, no ads.",
+      "Pro is sold for one app or for both at once. What a purchase includes and what it costs is shown before you pay.",
+      "<b>The trial</b> — 7 days, once per Google account. It opens Pro in both apps, charges nothing and doesn't renew by itself.",
+      "When Pro ends, progress is not deleted."
+    ]]},
+    { id: "ads", h: "6. Ads", body: [
+      "Ads are shown only in the free version. They are non-personalised and selected as suitable for children. Advertisers are responsible for their own goods and websites. If you see an unsuitable ad, write to us."
+    ]},
+    shared(terms, "en", "payments", b => b.concat("A subscription is cancelled in the store where it was taken out. Deleting the app or the account doesn't cancel it.")),
+    shared(terms, "en", "promo", b => b.concat("A promo code opens Pro in Mitti Games and Mitti GO.")),
+    shared(terms, "en", "rules", noYouTubeRule),
+    { id: "ip", h: "10. Intellectual property", body: [
+      "The app, the games, the design and the mascot belong to Mitti. Some pictures and sounds were made by other authors and are used under their licences. You get a personal, non-exclusive right to use the app for your family."
+    ]},
+    { id: "liability", h: "11. Liability", body: [
+      "The app is provided “as is”. Consumer rights that the law doesn't allow to be limited stay in force."
+    ]},
+    shared(terms, "en", "end"), shared(terms, "en", "law"), shared(terms, "en", "changes"), shared(terms, "en", "contacts")
+  ]
+}
+};
+
 /* {{PRIVACY}} / {{TERMS}} in running text, in the grammatical form the sentences above need; contact list labels. */
 const LABELS = {
   ru: { PRIVACY: "Политику конфиденциальности", TERMS: "Условиями использования", owner: "Владелец сервиса", inn: "ИНН", address: "Адрес", email: "Почта",
-    onRequest: "Реквизиты владельца сервиса сообщаем по запросу — напишите нам по любому из каналов ниже.", reply: "Отвечаем на обращения по данным в течение 30 дней." },
+    onRequest: "Реквизиты владельца сервиса сообщаем по запросу — напишите нам по любому из каналов ниже.", reply: "Отвечаем на обращения по данным в течение 30 дней.", DELETE: "«Удаление аккаунта Mitti»" },
   uz: { PRIVACY: "Maxfiylik siyosati", TERMS: "Foydalanish shartlari", owner: "Xizmat egasi", inn: "STIR", address: "Manzil", email: "Pochta",
-    onRequest: "Xizmat egasining rekvizitlarini so‘rov bo‘yicha taqdim etamiz — quyidagi istalgan kanal orqali yozing.", reply: "Ma’lumotlar bo‘yicha murojaatlarga 30 kun ichida javob beramiz." },
+    onRequest: "Xizmat egasining rekvizitlarini so‘rov bo‘yicha taqdim etamiz — quyidagi istalgan kanal orqali yozing.", reply: "Ma’lumotlar bo‘yicha murojaatlarga 30 kun ichida javob beramiz.", DELETE: "«Mitti akkauntini o‘chirish»" },
   en: { PRIVACY: "Privacy Policy", TERMS: "Terms of Use", owner: "Service owner", inn: "Tax ID", address: "Address", email: "E-mail",
-    onRequest: "The service owner's details are available on request — write to us through any of the channels below.", reply: "We answer data requests within 30 days." }
+    onRequest: "The service owner's details are available on request — write to us through any of the channels below.", reply: "We answer data requests within 30 days.", DELETE: "“Delete your Mitti account”" }
 };
 
-module.exports = { OPERATOR, CONTACTS, UPDATED, LABELS, privacy, terms };
+module.exports = { OPERATOR, CONTACTS, UPDATED, GAMES_UPDATED, LABELS, privacy, terms, gamesPrivacy, gamesTerms };

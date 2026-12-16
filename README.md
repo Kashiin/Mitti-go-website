@@ -13,10 +13,13 @@ src/
   templates/post.html      article template
   i18n.js                  landing translations (uz / en), keys match data-i="…"
   posts.js                 blog posts: slugs per language, SEO fields, content
+  legal.js                 privacy and terms of both apps (Mitti GO: UPDATED, Mitti Games: GAMES_UPDATED)
+  games.js, games-lib.js   Mitti Games section /{lang}/games/ and /{lang}/delete-account/: texts and HTML
   blog-lib.js              shared pieces: cards, footer, dates, URLs
 tools/
   build.mjs                generates all pages, sitemap.xml, robots.txt, site.webmanifest
   images.py                logos, favicons, Android icons, Open Graph images (Pillow)
+  games_images.py          Mitti Games logo, mascot (WebP) and Open Graph image, from src/images/games-*.webp
 assets/                    css, js (script.js = landing demo, site.js = blog pages), images, og
 /index.html                x-default language chooser (generated)
 /{uz,ru,en}/…              generated pages — do not edit by hand

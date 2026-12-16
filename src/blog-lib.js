@@ -1,5 +1,6 @@
 /* Shared HTML pieces for tools/build.mjs: post cards, footer, dates and URLs.
    Everything here is rendered at build time, so the pages work (and are crawlable) without JavaScript. */
+const { games: GAMES } = require("./games.js");
 const SITE = "https://mitti-go.uz";
 const LANGS = ["uz", "ru", "en"];
 const LANG_NAMES = { uz: "O‘zbekcha", ru: "Русский", en: "English" };
@@ -71,6 +72,11 @@ const howPath = l => `/${l}/how-it-works/`;
 const missionPath = l => `/${l}/mission/`;
 const privacyPath = l => `/${l}/privacy/`;
 const termsPath = l => `/${l}/terms/`;
+/* Mitti Games: a section of its own (src/games-lib.js); the account page is shared by both apps */
+const gamesPath = l => `/${l}/games/`;
+const gamesPrivacyPath = l => `/${l}/games/privacy/`;
+const gamesTermsPath = l => `/${l}/games/terms/`;
+const deletePath = l => `/${l}/delete-account/`;
 
 /* main menu: same items on every page; `current` = "home" | "how" | "mission" | "pricing" | "faq" | "blog" marks the open page.
    mobile: the burger menu version (icon + label + arrow, bigger tap targets) */
@@ -82,13 +88,20 @@ const NAV_ITEMS = [
   ["faq", "help", faqPath, "faq"],
   ["blog", "auto_stories", blogPath, "blog"]
 ];
+/* Mitti Games stands apart from the Mitti GO items: a divider and its logo, a card of its own in the mobile menu */
+const gamesLogo = [["l", "main"], ["d", "white"]].map(([cls, file]) => `<img class="logo ${cls}" src="/assets/images/games/logo-${file}.webp" width="463" height="156" alt="Mitti Games">`).join("");
+function gamesLinkHTML(l, mobile) {
+  return mobile
+    ? `<a class="mnav-games" href="${gamesPath(l)}"><span class="mnav-games-t">${gamesLogo}<small>${GAMES[l].navSub}</small></span><span class="ms mnav-go">chevron_right</span></a>`
+    : `<span class="nav-sep" aria-hidden="true"></span><a class="nav-games" href="${gamesPath(l)}">${gamesLogo}</a>`;
+}
 function navHTML(l, current, mobile) {
   return NAV_ITEMS.map(([k, icon, href, page]) => {
     const cur = page === current ? ' aria-current="page"' : "";
     return mobile
       ? `<a href="${href(l)}"${cur}><span class="ms mnav-ic">${icon}</span><span>${L[l].nav[k]}</span><span class="ms mnav-go">chevron_right</span></a>`
       : `<a href="${href(l)}"${cur}>${L[l].nav[k]}</a>`;
-  }).join("");
+  }).join("") + gamesLinkHTML(l, mobile);
 }
 const postPath = (p, l) => `/${l}/blog/${p.slugs[l]}/`;
 const abs = path => SITE + path;
@@ -124,12 +137,12 @@ function footerHTML(l, posts, alternates) {
  <div class="ft-brand"><a href="${home}" aria-label="Mitti GO"><img class="logo l" src="/assets/images/logo-main.webp" alt="Mitti GO" width="311" height="104" loading="lazy"><img class="logo d" src="/assets/images/logo-white.webp" alt="Mitti GO" width="304" height="104" loading="lazy"></a>
   <p>${t.tag}</p><div class="stores">${store("google-play.svg", "Google Play")}${store("app-store.svg", "App Store")}</div>
   <span class="yt-dev"><img class="yt-badge l" src="/assets/images/developed-with-youtube.png" alt="Developed with YouTube" width="517" height="86" loading="lazy"><img class="yt-badge d" src="/assets/images/developed-with-youtube-white.png" alt="Developed with YouTube" width="517" height="86" loading="lazy"></span></div>
- <nav class="ft-col" aria-label="${t.product}"><h2>${t.product}</h2><ul><li><a href="${home}">${t.links.home}</a></li>${["how", "model", "player", "screentime", "plans"].map(link).join("")}</ul></nav>
+ <nav class="ft-col" aria-label="${t.product}"><h2>${t.product}</h2><ul><li><a href="${home}">${t.links.home}</a></li>${["how", "model", "player", "screentime", "plans"].map(link).join("")}<li><a href="${gamesPath(l)}">Mitti Games</a></li></ul></nav>
  <nav class="ft-col" aria-label="${t.parents}"><h2>${t.parents}</h2><ul>${["mission", "parents", "privacy", "devices", "faq"].map(link).join("")}</ul></nav>
  <nav class="ft-col ft-blog" aria-label="${t.blog}"><h2>${t.blog}</h2><ul>${posts.slice(0, 3).map(p => `<li><a href="${postPath(p, l)}">${esc(pick(p.title, l))}</a></li>`).join("")}<li><a class="ft-all" href="${blogPath(l)}">${t.all} →</a></li></ul></nav>
 </div>
-<div class="ft-bottom"><span>© ${new Date().getFullYear()} Mitti GO</span><span>${t.note}</span><nav class="ft-legal" aria-label="${t.legal.label}"><a href="${privacyPath(l)}">${t.legal.privacy}</a><a href="${termsPath(l)}">${t.legal.terms}</a></nav><nav class="ft-langs" aria-label="${t.langs}">${langs}</nav><a href="#top" class="ft-up">${t.top}<span class="ms">arrow_upward</span></a></div>
+<div class="ft-bottom"><span>© ${new Date().getFullYear()} Mitti GO</span><span>${t.note}</span><nav class="ft-legal" aria-label="${t.legal.label}"><a href="${privacyPath(l)}">${t.legal.privacy}</a><a href="${termsPath(l)}">${t.legal.terms}</a><a href="${deletePath(l)}">${GAMES[l].deleteLink}</a></nav><nav class="ft-langs" aria-label="${t.langs}">${langs}</nav><a href="#top" class="ft-up">${t.top}<span class="ms">arrow_upward</span></a></div>
 </div>`;
 }
 
-module.exports = { SITE, LANGS, LANG_NAMES, COLORS, L, FT, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, postPath, abs, cover, card, asidePost, footerHTML, navHTML };
+module.exports = { SITE, LANGS, LANG_NAMES, COLORS, L, FT, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, cover, card, asidePost, footerHTML, navHTML };
