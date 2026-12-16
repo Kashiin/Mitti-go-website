@@ -1,6 +1,7 @@
 /* HTML of the Mitti Games section for tools/build.mjs: its own header, menu and footer, the page /{lang}/games/, the card on the
    Mitti GO home page and the shared /{lang}/delete-account/ page. Texts: src/games.js. Styles: "Mitti Games" in assets/css/styles.css. */
 const lib = require("./blog-lib.js");
+const { pricesBlocks } = require("./prices.js");
 const { GAME_LOOKS, AGES, games: G, deleteAccount: DEL } = require("./games.js");
 const { COLORS, LANGS, LANG_NAMES, L, esc, homePath, gamesPath, gamesPrivacyPath, gamesTermsPath, deletePath } = lib;
 
@@ -49,30 +50,12 @@ function footerHTML(l, alternates) {
 </div>`;
 }
 
-/* The Pro prices, as on the Mitti GO plans page, from the same server with ?app=GAMES. The block stays hidden until they come.
-   A server that doesn't know `app` yet ignores it and answers with the Mitti GO prices; only the version that knows it sends
-   `bothPlans`, so without that field nothing is shown. p: the wording of the Mitti GO plans page (src/pages.js). */
+/* The Pro prices (src/prices.js); hidden when the server doesn't answer. p: the wording of the Mitti GO plans page (src/pages.js). */
 function pricesHTML(t, p, api) {
-  const cfg = { api: api + "?app=GAMES", currency: p.currency, months: p.months, perMonth: p.perMonth, save: p.save, popular: p.popular };
-  return `<div class="g-prices" data-g-prices hidden>
+  return `<div class="g-prices" data-g-prices>
 <h3 class="g-prices-h">${t.pricesH}</h3>
-<div data-g-one hidden><h4 class="price-h">${t.oneH}</h4><div class="price-cards"></div></div>
-<div data-g-both hidden><h4 class="price-h">${p.bothH} <span class="price-pill">${p.bothPill}</span></h4><div class="price-cards"></div></div>
-</div>
-<script>(function(){var c=${JSON.stringify(cfg).replace(/</g, "\\u003c")};
-function sum(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\\u00a0")+"\\u00a0so\\u2018m";}
-function usd(v){return "$"+Number(v).toFixed(2);}
-function money(p,m){return c.currency==="uzs"&&p.priceUzs!=null?{all:sum(p.priceUzs),month:sum(Math.round(p.priceUzs/m/1000)*1000)}:{all:usd(p.priceUsd),month:usd(Number(p.priceUsd)/m)};}
-function cards(list){var best=list.reduce(function(a,p){return (p.discountPercent||0)>(a.discountPercent||0)?p:a;},list[0]);
-return list.map(function(p){var m=p.periodMonths,x=money(p,m),top=p===best&&p.discountPercent;
-return '<div class="price-card'+(top?' is-best':'')+'">'+(top?'<span class="price-best">'+c.popular+'</span>':'')
-+'<span class="price-period">'+(c.months[[1,3,6,12].indexOf(m)]||m)+'</span><b class="price-all">'+x.all+'</b>'
-+'<span class="price-month">'+(m>1?c.perMonth.replace("{p}",x.month):"&nbsp;")+'</span>'
-+(p.discountPercent?'<span class="price-save">'+c.save.replace("{n}",p.discountPercent)+'</span>':'')+'</div>';}).join("");}
-function show(sel,plans){var list=(plans||[]).filter(function(p){return p.priceUsd;});if(!list.length)return;
-var box=document.querySelector(sel);box.querySelector(".price-cards").innerHTML=cards(list);box.hidden=false;document.querySelector("[data-g-prices]").hidden=false;}
-fetch(c.api,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-if(!d.bothPlans)return;show("[data-g-one]",d.plans);show("[data-g-both]",d.bothPlans);}).catch(function(){});})();</script>`;
+${pricesBlocks({ p, api, app: "GAMES", oneH: t.oneH, h: 4, quiet: true })}
+</div>`;
 }
 
 /* qa: the question list from tools/build.mjs */

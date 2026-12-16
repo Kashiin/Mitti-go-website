@@ -15,6 +15,7 @@ src/
   posts.js                 blog posts: slugs per language, SEO fields, content
   legal.js                 privacy and terms of both apps (Mitti GO: UPDATED, Mitti Games: GAMES_UPDATED)
   games.js, games-lib.js   Mitti Games section /{lang}/games/ and /{lang}/delete-account/: texts and HTML
+  prices.js                the two Pro price blocks (one app / both apps) of the plans and Mitti Games pages
   blog-lib.js              shared pieces: cards, footer, dates, URLs
 tools/
   build.mjs                generates all pages, sitemap.xml, robots.txt, site.webmanifest

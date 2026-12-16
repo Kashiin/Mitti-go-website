@@ -21,6 +21,7 @@ const T = require(path.join(ROOT, "src/i18n.js"));
 const { SITE, LANGS, LANG_NAMES, L, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, card, asidePost, cover, footerHTML, navHTML } = lib;
 const PAGES = require(path.join(ROOT, "src/pages.js"));
 const GL = require(path.join(ROOT, "src/games-lib.js"));
+const { pricesBlocks } = require(path.join(ROOT, "src/prices.js"));
 
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8");
 // headings always use the logo spelling "Mitti-GO"
@@ -357,58 +358,11 @@ const qaHTML = (items, l) => `<div class="faq faq-list in">${items.map(([q, a]) 
 const qaLD = (items, l) => ({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(pageLinks(a, l)) } })) });
 const cell = (v, t) => v === 1 ? `<span class="ms yes">check_circle</span>` : v === 0 ? `<span class="ms no">remove</span>` : v === "more" ? `<b class="more">${t.more}</b>` : `<b>${v}</b>`;
 
-/* The Pro prices (owner, 2026-11-08): never written into the page — the server's /public/prices gives each period in dollars (set
-   in the admin panel) and in so'm at the Central Bank's rate, so nobody edits the site when a price or the rate changes. The Uzbek
-   pages show so'm, the Russian and English ones dollars. Until the answer: shimmering cards; no answer: a calm line.
-   Mitti GO alone comes first; "both apps" (Mitti GO + Mitti Games, C77) shows only while the server sends its prices, so the
-   owner turns it on in the admin panel when Mitti Games is out. */
+/* The Pro prices: src/prices.js, the same two blocks (one app, both apps) here and on the Mitti Games page. */
 const PRICES_API = "https://api.mitti-go.uz/api/v1/public/prices";
-
-function pricesHTML(t) {
-  const skeleton = t.months.map(() => `<div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div>`).join("");
-  const cfg = { api: PRICES_API, currency: t.currency, months: t.months, perMonth: t.perMonth, save: t.save, popular: t.popular,
-    fromMonth: t.fromMonth, note: t.pricesNote, err: t.pricesErr, times: t.times };
-
-  return `<h2 class="info-h2" id="prices">${t.pricesH}</h2>
+const pricesHTML = t => `<h2 class="info-h2" id="prices">${t.pricesH}</h2>
 <p class="prices-sub">${t.pricesSub}</p>
-<h3 class="price-h" data-one-h hidden>${t.oneH}</h3>
-<div class="price-cards" data-prices aria-live="polite">${skeleton}</div>
-<div data-both hidden>
-<h3 class="price-h">${t.bothH} <span class="price-pill">${t.bothPill}</span></h3>
-<p class="price-h-sub">${t.bothSub}</p>
-<div class="price-cards" data-prices-both></div>
-</div>
-<p class="prices-note" data-prices-note></p>
-<script>(function(){var c=${JSON.stringify(cfg).replace(/</g, "\\u003c")};
-var box=document.querySelector("[data-prices]"),note=document.querySelector("[data-prices-note]"),from=document.querySelector("[data-pro-from]");
-function sum(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\\u00a0")+"\\u00a0so\\u2018m";}
-function usd(v){return "$"+Number(v).toFixed(2);}
-function money(p,m){if(c.currency==="uzs"&&p.priceUzs!=null){return {all:sum(p.priceUzs),month:sum(Math.round(p.priceUzs/m/1000)*1000)};}
-return {all:usd(p.priceUsd),month:usd(Number(p.priceUsd)/m)};}
-function label(m){return c.months[[1,3,6,12].indexOf(m)]||m;}
-function fail(){box.innerHTML="";note.textContent=c.err;}
-function times(n){var m=n%10,h=n%100;return c.times[(m>=2&&m<=4&&(h<12||h>14))?1:0].replace("{n}",String(n).replace(".",","));}
-function limits(L){if(!L)return;var free={channels:5,playlists:10},pro={channels:L.proChannels,playlists:L.proPlaylists};
-document.querySelectorAll("[data-limit]").forEach(function(td){var k=td.getAttribute("data-limit"),f=free[k],p=pro[k];if(!f||!p)return;
-var n=Math.round(p/f*10)/10;if(n>1)td.innerHTML='<b class="more">'+times(n)+"</b>";});}
-fetch(c.api,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-limits(d.limits);
-var plans=(d.plans||[]).filter(function(p){return p.priceUsd;});if(!plans.length)return fail();
-function cards(list){var best=list.reduce(function(a,p){return (p.discountPercent||0)>(a.discountPercent||0)?p:a;},list[0]);
-return list.map(function(p){var m=p.periodMonths,x=money(p,m),top=p===best&&p.discountPercent;
-return '<div class="price-card'+(top?' is-best':'')+'">'+(top?'<span class="price-best">'+c.popular+'</span>':'')
-+'<span class="price-period">'+label(m)+'</span><b class="price-all">'+x.all+'</b>'
-+(m>1?'<span class="price-month">'+c.perMonth.replace("{p}",x.month)+'</span>':'<span class="price-month">&nbsp;</span>')
-+(p.discountPercent?'<span class="price-save">'+c.save.replace("{n}",p.discountPercent)+'</span>':'')+'</div>';}).join("");}
-box.innerHTML=cards(plans);
-var both=(d.bothPlans||[]).filter(function(p){return p.priceUsd;});
-if(both.length){document.querySelector("[data-prices-both]").innerHTML=cards(both);document.querySelector("[data-both]").hidden=false;document.querySelector("[data-one-h]").hidden=false;}
-var cheapest=plans.reduce(function(a,p){return Number(p.priceUsd)/p.periodMonths<Number(a.priceUsd)/a.periodMonths?p:a;},plans[0]);
-if(from)from.textContent=c.fromMonth.replace("{p}",money(cheapest,cheapest.periodMonths).month);
-var date=d.rateDate?d.rateDate.split("-").reverse().join("."):"";
-note.textContent=c.note.replace("{date}",date).replace("{rate}",d.uzsPerUsd?sum(Math.round(Number(d.uzsPerUsd))).replace("\\u00a0so\\u2018m",""):"");
-}).catch(fail);})();</script>`;
-}
+${pricesBlocks({ p: t, api: PRICES_API, app: "GO", oneH: t.oneH, note: t.pricesNote })}`;
 
 function pricingHTML(t, l) {
   const li = (icon, s) => `<li><span class="ms">${icon}</span><span>${s}</span></li>`;

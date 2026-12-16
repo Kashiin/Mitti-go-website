@@ -1177,7 +1177,16 @@ body.chooser{min-height:100vh;display:grid;place-items:center}
 .price-h{font-size:20px;font-weight:900;margin:26px 0 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .price-h[hidden]{display:none}
 .price-pill{background:var(--yellow);color:var(--onyellow);font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
-.price-h-sub{color:var(--ink2);font-size:16px;margin:-6px 0 20px}
+.price-h-sub{color:var(--ink2);font-size:16px;margin:-6px 0 24px}
+.price-h-sub b{color:var(--ink);font-weight:900}
+.price-blocks{display:grid;gap:20px;margin-top:22px}
+.price-blocks[hidden]{display:none}
+.price-block{border:1px solid var(--line);border-radius:26px;padding:24px;background:var(--soft)}
+.price-block.is-both{border:2px solid var(--games);background:var(--ppurple)}
+.price-block .price-h{margin-top:0}
+.price-apart{color:var(--muted);font-size:14px;font-weight:700}
+.price-apart s{text-decoration-thickness:2px}
+.price-cards:has(.price-apart) .price-all{margin-top:-4px}
 .price-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .price-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 18px 18px;display:grid;gap:6px;align-content:start;min-height:150px}
 .price-card.is-best{border:2px solid var(--yellow);box-shadow:var(--shadow-s)}
@@ -1193,7 +1202,8 @@ body.chooser{min-height:100vh;display:grid;place-items:center}
 :root[data-theme="dark"] .price-save{color:#4BE08D}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .price-save{color:#4BE08D}}
 @media (max-width:900px){.price-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.price-cards{grid-template-columns:1fr}}
+@media (max-width:620px){.price-block{padding:20px 14px;border-radius:22px}.price-block .price-cards{gap:18px 10px}.price-block .price-card{padding:20px 12px 14px;min-height:0}.price-block .price-all{font-size:clamp(17px,5.1vw,22px);overflow-wrap:normal;white-space:nowrap}.price-apart s{display:block}.price-block .price-best{left:10px;font-size:11px;padding:3px 8px}}
+@media (max-width:340px){.price-cards{grid-template-columns:1fr}}
 /* Comparison in dark mode: the Pro header and «в 5 раз больше» in the brand yellow — the light theme's brown (#8A5A00) disappears */
 :root[data-theme="dark"] .price-cmp thead th.pro,:root[data-theme="dark"] .price-cmp b.more{color:var(--yellow)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .price-cmp thead th.pro,:root:not([data-theme="light"]) .price-cmp b.more{color:var(--yellow)}}

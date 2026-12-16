@@ -39,7 +39,7 @@
 <script>try{var t=localStorage.getItem("mg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/material-symbols-icons.woff2?v=90c2952b" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin.woff2?v=166202cc" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=mxqbidmv">
+<link rel="stylesheet" href="/assets/css/styles.css?v=mxqju4cl">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R2BKTV7M09"></script>
 <script>
@@ -120,25 +120,56 @@
       <tbody><tr><th scope="row">O‘yinlar</th><td>16 ta o‘yinning hammasi, har birining dastlabki 15 ta darajasi</td><td class="pro">Barcha o‘yinlarning barcha darajalari</td></tr><tr><th scope="row">Reklama</th><td>Ko‘rsatilishi mumkin</td><td class="pro">Yo‘q</td></tr><tr><th scope="row">Ekran vaqti</th><td><span class="ms no">remove</span></td><td class="pro">Kunlik limit</td></tr><tr><th scope="row">PIN va ma’lumotlarni o‘chirish</th><td>Bor</td><td class="pro">Bor</td></tr></tbody>
     </table></div>
     <p class="g-note">Pro’ni faqat Mitti Games uchun yoki birdaniga ikkala ilova — Mitti Games va <em class="go-text">Mitti GO</em> uchun olish mumkin. Xarid Google Play’da ishga tushirilgandan keyin paydo bo‘ladi.</p>
-<div class="g-prices" data-g-prices hidden>
+<div class="g-prices" data-g-prices>
 <h3 class="g-prices-h">Pro narxlari</h3>
-<div data-g-one hidden><h4 class="price-h">Faqat Mitti Games</h4><div class="price-cards"></div></div>
-<div data-g-both hidden><h4 class="price-h">Ikkala ilova <span class="price-pill">Foydaliroq</span></h4><div class="price-cards"></div></div>
+<div class="price-blocks" data-price-blocks>
+<section class="price-block">
+<h4 class="price-h">Faqat Mitti Games</h4>
+<p class="price-h-sub">Pro bitta ilovada.</p>
+<div class="price-cards" data-prices aria-live="polite"><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div></div>
+</section>
+<section class="price-block is-both" data-both>
+<h4 class="price-h">Ikkala ilova <span class="price-pill">Foydaliroq</span></h4>
+<p class="price-h-sub"><em class="go-text">Mitti GO</em> va Mitti Games — 2–7 yosh uchun rivojlantiruvchi o‘yinlar, bitta Pro bilan. <b data-together></b></p>
+<div class="price-cards" data-prices-both><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div><div class="price-card is-loading"><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></div></div>
+</section>
 </div>
-<script>(function(){var c={"api":"https://api.mitti-go.uz/api/v1/public/prices?app=GAMES","currency":"uzs","months":["1 oy","3 oy","6 oy","12 oy"],"perMonth":"oyiga ≈ {p}","save":"{n}% tejash","popular":"Eng foydali"};
+<p class="prices-note" data-prices-note></p>
+<script>(function(){var c={"api":"https://api.mitti-go.uz/api/v1/public/prices","app":"GAMES","other":"GO","both":{"1":"3.99","3":"10.99","6":"19.99","12":"38.99"},"currency":"uzs","months":["1 oy","3 oy","6 oy","12 oy"],"perMonth":"oyiga ≈ {p}","save":"{n}% tejash","popular":"Eng foydali","apart":"alohida {p}","cheaper":"{n}% arzonroq","together":"Birga arzonroq: oyiga {b} o‘rniga {a}.","fromMonth":"oyiga {p} dan","times":["{n} baravar ko‘p","{n} baravar ko‘p"],"note":"","err":"Narxlarni yuklab bo‘lmadi — sahifani birozdan keyin yangilang.","quiet":true};
+function $(s){return document.querySelector(s);}
+var blocks=$("[data-price-blocks]"),note=$("[data-prices-note]"),from=$("[data-pro-from]");
 function sum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")+"\u00a0so\u2018m";}
-function usd(v){return "$"+Number(v).toFixed(2);}
-function money(p,m){return c.currency==="uzs"&&p.priceUzs!=null?{all:sum(p.priceUzs),month:sum(Math.round(p.priceUzs/m/1000)*1000)}:{all:usd(p.priceUsd),month:usd(Number(p.priceUsd)/m)};}
-function cards(list){var best=list.reduce(function(a,p){return (p.discountPercent||0)>(a.discountPercent||0)?p:a;},list[0]);
-return list.map(function(p){var m=p.periodMonths,x=money(p,m),top=p===best&&p.discountPercent;
+function value(p){return c.currency==="uzs"&&p.priceUzs!=null?p.priceUzs:Number(p.priceUsd);}
+function show(v,p,round){return c.currency==="uzs"&&p.priceUzs!=null?sum(round?Math.round(v/1000)*1000:v):"$"+v.toFixed(2);}
+function month(p){return show(value(p)/p.periodMonths,p,true);}
+function list(plans){return (plans||[]).filter(function(p){return p.priceUsd;});}
+function find(plans,m){return plans.filter(function(p){return p.periodMonths===m;})[0];}
+function cheapest(plans){return plans.reduce(function(a,p){return Number(p.priceUsd)/p.periodMonths<Number(a.priceUsd)/a.periodMonths?p:a;},plans[0]);}
+/* two separate subscriptions for the same period, only when they cost more */
+function apart(p,one,other){var a=find(one,p.periodMonths),b=find(other,p.periodMonths);if(!a||!b)return null;var v=value(a)+value(b);return v>value(p)?v:null;}
+function cards(plans,one,other){var best=cheapest(plans);return plans.map(function(p){var m=p.periodMonths,top=p===best&&m>1,two=one?apart(p,one,other):null;
+var save=one?(two?c.cheaper.replace("{n}",Math.round((1-value(p)/two)*100)):""):(p.discountPercent>0?c.save.replace("{n}",p.discountPercent):"");
 return '<div class="price-card'+(top?' is-best':'')+'">'+(top?'<span class="price-best">'+c.popular+'</span>':'')
-+'<span class="price-period">'+(c.months[[1,3,6,12].indexOf(m)]||m)+'</span><b class="price-all">'+x.all+'</b>'
-+'<span class="price-month">'+(m>1?c.perMonth.replace("{p}",x.month):"&nbsp;")+'</span>'
-+(p.discountPercent?'<span class="price-save">'+c.save.replace("{n}",p.discountPercent)+'</span>':'')+'</div>';}).join("");}
-function show(sel,plans){var list=(plans||[]).filter(function(p){return p.priceUsd;});if(!list.length)return;
-var box=document.querySelector(sel);box.querySelector(".price-cards").innerHTML=cards(list);box.hidden=false;document.querySelector("[data-g-prices]").hidden=false;}
-fetch(c.api,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-if(!d.bothPlans)return;show("[data-g-one]",d.plans);show("[data-g-both]",d.bothPlans);}).catch(function(){});})();</script>
++'<span class="price-period">'+(c.months[[1,3,6,12].indexOf(m)]||m)+'</span>'
++(two?'<span class="price-apart">'+c.apart.replace("{p}","<s>"+show(two,p)+"</s>")+'</span>':'')
++'<b class="price-all">'+show(value(p),p)+'</b><span class="price-month">'+(m>1?c.perMonth.replace("{p}",month(p)):"&nbsp;")+'</span>'
++(save?'<span class="price-save">'+save+'</span>':'')+'</div>';}).join("");}
+function times(n){var m=n%10,h=n%100;return c.times[(m>=2&&m<=4&&(h<12||h>14))?1:0].replace("{n}",String(n).replace(".",","));}
+function limits(L){if(!L)return;var free={channels:5,playlists:10},pro={channels:L.proChannels,playlists:L.proPlaylists};
+document.querySelectorAll("[data-limit]").forEach(function(td){var k=td.getAttribute("data-limit"),f=free[k],p=pro[k];if(!f||!p)return;
+var n=Math.round(p/f*10)/10;if(n>1)td.innerHTML='<b class="more">'+times(n)+"</b>";});}
+function get(app){return fetch(c.api+"?app="+app,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+Promise.all([get(c.app),get(c.other).catch(function(){return {};})]).then(function(r){var d=r[0],one=list(d.plans),other=list(r[1].plans);
+limits(d.limits);if(!one.length)throw 0;
+var both=list(d.bothPlans),rate=Number(d.uzsPerUsd);
+if(!both.length)both=[1,3,6,12].map(function(m){return {periodMonths:m,priceUsd:c.both[m],priceUzs:rate?Math.round(c.both[m]*rate/1000)*1000:null};});
+$("[data-prices]").innerHTML=cards(one);$("[data-prices-both]").innerHTML=cards(both,one,other);
+var first=find(both,1),two=first&&apart(first,one,other);
+if(two)$("[data-together]").textContent=c.together.replace("{a}",show(value(first),first)).replace("{b}",show(two,first));
+if(from)from.textContent=c.fromMonth.replace("{p}",month(cheapest(one)));
+note.textContent=c.note.replace("{date}",d.rateDate?d.rateDate.split("-").reverse().join("."):"").replace("{rate}",rate?sum(Math.round(rate)).replace("\u00a0so\u2018m",""):"");
+}).catch(function(){blocks.hidden=true;if(c.quiet){var w=blocks.closest("[data-g-prices]");if(w)w.hidden=true;}else note.textContent=c.err;});})();</script>
+</div>
   </div>
 </section>
 <section class="g-sec" id="faq">
