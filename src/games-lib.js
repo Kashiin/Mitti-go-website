@@ -7,8 +7,7 @@ const { COLORS, LANGS, LANG_NAMES, L, esc, homePath, gamesPath, gamesPrivacyPath
 
 const tone = name => `--c:${COLORS[name][0]};--bgc:${COLORS[name][1]}`;
 const mascot = (pose, attrs = "") => `<img src="/assets/images/games/mascot-${pose}.webp" alt=""${attrs}>`;
-// the owner's logo (tools/games_images.py), with a white "Mitti" on the dark theme
-const brand = (l, loading = "eager") => `<a class="g-brand" href="${gamesPath(l)}" aria-label="Mitti Games">${["l main", "d white"].map(x => x.split(" ")).map(([cls, file]) => `<img class="logo ${cls}" src="/assets/images/games/logo-${file}.webp" alt="Mitti Games" loading="${loading}">`).join("")}</a>`;
+const brand = (l, loading = "eager") => `<a class="g-brand" href="${gamesPath(l)}" aria-label="Mitti Games"><img class="logo" src="/assets/images/games/logo.webp" width="503" height="168" alt="Mitti Games" loading="${loading}"></a>`;
 const badge = (top, name) => `<span class="soon store-badge"><img class="store-logo" src="/assets/images/google-play.svg" alt="" width="32" height="32" decoding="async"><span class="store-copy"><span>${top}</span><b>${name}</b></span></span>`;
 
 const NAV = [["games", "extension"], ["parents", "family_restroom"], ["plans", "workspace_premium"], ["faq", "help"]];

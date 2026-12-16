@@ -119,6 +119,7 @@ const ORG = { "@type": "Organization", "@id": SITE + "/#organization", name: "Mi
 function head(o) {
   const alt = o.alternates ? LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${abs(o.alternates[l])}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${abs(o.xdefault)}">` : "";
   const img = o.image || "/assets/og/mitti-go.jpg";
+  const icons = o.siteName === "Mitti Games" ? "/games" : ""; // each app has its own icon; the web app is Mitti GO
   const tags = [
     `<meta charset="utf-8">`,
     `<meta name="viewport" content="width=device-width, initial-scale=1">`,
@@ -130,11 +131,11 @@ function head(o) {
     `<meta name="theme-color" content="${o.themeColor || "#0078FF"}">`,
     `<meta name="google-site-verification" content="rJNAsnwTCOdMKbBCNrRhRH9m7SymnOPFsV2at637qJI">`,
     `<meta name="yandex-verification" content="eb716e5b70ac3ca6">`,
-    `<link rel="icon" href="/favicon.ico" sizes="any">`,
-    `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">`,
-    `<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">`,
-    `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
-    `<link rel="manifest" href="/site.webmanifest">`,
+    `<link rel="icon" href="${icons}/favicon.ico" sizes="any">`,
+    `<link rel="icon" type="image/png" sizes="32x32" href="${icons}/favicon-32x32.png">`,
+    `<link rel="icon" type="image/png" sizes="16x16" href="${icons}/favicon-16x16.png">`,
+    `<link rel="apple-touch-icon" href="${icons}/apple-touch-icon.png">`,
+    icons ? "" : `<link rel="manifest" href="/site.webmanifest">`,
     `<meta property="og:site_name" content="${o.siteName || "Mitti GO"}">`,
     `<meta property="og:type" content="${o.ogType || "website"}">`,
     `<meta property="og:title" content="${esc(o.ogTitle || o.title)}">`,
@@ -207,7 +208,7 @@ function langNav(l, alternates) {
 function siteHeader(l, alternates, current) {
   return `<header class="top">
   <div class="wrap">
-    <a href="${homePath(l)}" aria-label="Mitti GO"><img class="logo l" src="/assets/images/logo-main.webp" alt="Mitti GO" width="311" height="104" loading="eager" fetchpriority="high"><img class="logo d" src="/assets/images/logo-white.webp" alt="Mitti GO" width="304" height="104" loading="eager"></a>
+    <a href="${homePath(l)}" aria-label="Mitti GO"><img class="logo" src="/assets/images/logo.webp" alt="Mitti GO" width="446" height="168" loading="eager" fetchpriority="high"></a>
     <nav class="nav" aria-label="Main">${navHTML(l, current)}</nav>
     <button class="tbtn" id="themeBtn" type="button" aria-label="${L[l].theme}"><span class="ms" id="themeIc">dark_mode</span></button>
     ${langNav(l, alternates)}
@@ -504,7 +505,7 @@ function missionHTML(t) {
         <path class="c-green2" fill="url(#msCg)" d="M690 170 C688 152 706 142 722 148 C728 132 754 130 762 146 C774 140 790 148 788 170 Z"/>
       </svg>
       <span class="ms-dash" aria-hidden="true"><i></i><i></i><i></i></span>
-      <img class="ms-quote-art" src="/assets/images/mascot.webp" alt="" width="640" height="378" loading="lazy" decoding="async">
+      <img class="ms-quote-art" src="/assets/images/mascot-pointing.webp" alt="" loading="lazy" decoding="async">
       <p class="ms-quote-t"><span class="q1">${t.quote[0]}</span> <span class="q2">${t.quote[1]}<svg class="ms-swoosh" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16 C 80 4, 200 2, 296 12"/></svg></span></p>
       <svg class="ms-heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 40 C 6 28, 2 18, 6 10 C 10 2, 20 2, 24 11 C 28 2, 38 2, 42 10 C 46 18, 42 28, 24 40 Z"/></svg>
     </div>
@@ -727,8 +728,8 @@ if(ls.indexOf(l)<0)l="ru";document.documentElement.style.visibility="hidden";loc
 </head>
 <body class="chooser">
 <main class="chooser-main">
-  <img class="chooser-logo logo l" src="/assets/images/logo-main.webp" alt="Mitti GO" width="311" height="104" loading="eager"><img class="chooser-logo logo d" src="/assets/images/logo-white.webp" alt="Mitti GO" width="304" height="104" loading="eager">
-  <img class="chooser-mascot" src="/assets/images/mascot.webp" alt="" width="640" height="378">
+  <img class="chooser-logo logo" src="/assets/images/logo.webp" alt="Mitti GO" width="446" height="168" loading="eager">
+  <img class="chooser-mascot" src="/assets/images/mascot-waving.webp" alt="">
   <h1>Mitti GO</h1>
   <nav class="chooser-langs" aria-label="Language">
 ${LANGS.map(l => `    <a href="/${l}/" hreflang="${l}" lang="${l}"><b>${CHOOSER[l].name}</b><span>${CHOOSER[l].line}</span></a>`).join("\n")}
@@ -767,7 +768,7 @@ ${siteHeader(l, HOME_ALT, "")}
       </div>
     </div>
     <div class="nf-art" aria-hidden="true">
-      <span class="nf-digit">4</span><img src="/assets/images/mascot-sad.webp" alt="" width="640" height="373"><span class="nf-digit">4</span>
+      <span class="nf-digit">4</span><img src="/assets/images/mascot-asking.webp" alt=""><span class="nf-digit">4</span>
       <span class="nf-star s1 ms">star</span><span class="nf-star s2 ms">auto_awesome</span><span class="nf-star s3 ms">star</span>
     </div>
   </div>

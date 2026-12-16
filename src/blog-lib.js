@@ -89,7 +89,7 @@ const NAV_ITEMS = [
   ["blog", "auto_stories", blogPath, "blog"]
 ];
 /* Mitti Games stands apart from the Mitti GO items: a divider and its logo, a card of its own in the mobile menu */
-const gamesLogo = [["l", "main"], ["d", "white"]].map(([cls, file]) => `<img class="logo ${cls}" src="/assets/images/games/logo-${file}.webp" width="463" height="156" alt="Mitti Games">`).join("");
+const gamesLogo = `<img class="logo" src="/assets/images/games/logo.webp" width="503" height="168" alt="Mitti Games">`;
 function gamesLinkHTML(l, mobile) {
   return mobile
     ? `<a class="mnav-games" href="${gamesPath(l)}"><span class="mnav-games-t">${gamesLogo}<small>${GAMES[l].navSub}</small></span><span class="ms mnav-go">chevron_right</span></a>`
@@ -134,7 +134,7 @@ function footerHTML(l, posts, alternates) {
   const langs = LANGS.map(x => `<a href="${alternates[x]}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${LANG_NAMES[x]}</a>`).join("");
   return `<div class="wrap">
 <div class="ft-top">
- <div class="ft-brand"><a href="${home}" aria-label="Mitti GO"><img class="logo l" src="/assets/images/logo-main.webp" alt="Mitti GO" width="311" height="104" loading="lazy"><img class="logo d" src="/assets/images/logo-white.webp" alt="Mitti GO" width="304" height="104" loading="lazy"></a>
+ <div class="ft-brand"><a href="${home}" aria-label="Mitti GO"><img class="logo" src="/assets/images/logo.webp" alt="Mitti GO" width="446" height="168" loading="lazy"></a>
   <p>${t.tag}</p><div class="stores">${store("google-play.svg", "Google Play")}${store("app-store.svg", "App Store")}</div>
   <span class="yt-dev"><img class="yt-badge l" src="/assets/images/developed-with-youtube.png" alt="Developed with YouTube" width="517" height="86" loading="lazy"><img class="yt-badge d" src="/assets/images/developed-with-youtube-white.png" alt="Developed with YouTube" width="517" height="86" loading="lazy"></span></div>
  <nav class="ft-col" aria-label="${t.product}"><h2>${t.product}</h2><ul><li><a href="${home}">${t.links.home}</a></li>${["how", "model", "player", "screentime", "plans"].map(link).join("")}<li><a href="${gamesPath(l)}">Mitti Games</a></li></ul></nav>

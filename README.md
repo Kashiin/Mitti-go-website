@@ -19,7 +19,8 @@ src/
   blog-lib.js              shared pieces: cards, footer, dates, URLs
 tools/
   build.mjs                generates all pages, sitemap.xml, robots.txt, site.webmanifest
-  images.py                logos, favicons, Android icons, Open Graph images (Pillow)
+  images.py                logos, the mascot (src/images/mascots.webp → mascot-*.webp), favicons, Android icons, Open Graph images (Pillow)
+  mascot_sheet.py          cuts single poses out of a mascot sheet (used by both image scripts)
   games_images.py          Mitti Games logo, mascot (WebP) and Open Graph image, from src/images/games-*.webp
 assets/                    css, js (script.js = landing demo, site.js = blog pages), images, og
 /index.html                x-default language chooser (generated)
