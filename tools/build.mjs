@@ -208,7 +208,7 @@ function langNav(l, alternates) {
 function siteHeader(l, alternates, current) {
   return `<header class="top">
   <div class="wrap">
-    <a href="${homePath(l)}" aria-label="Mitti GO"><img class="logo" src="/assets/images/logo.webp" alt="Mitti GO" width="446" height="168" loading="eager" fetchpriority="high"></a>
+    <a href="${homePath(l)}" aria-label="Mitti GO"><img class="logo l" src="/assets/images/logo-main.webp" alt="Mitti GO" width="311" height="104" loading="eager" fetchpriority="high"><img class="logo d" src="/assets/images/logo-white.webp" alt="Mitti GO" width="304" height="104" loading="eager"></a>
     <nav class="nav" aria-label="Main">${navHTML(l, current)}</nav>
     <button class="tbtn" id="themeBtn" type="button" aria-label="${L[l].theme}"><span class="ms" id="themeIc">dark_mode</span></button>
     ${langNav(l, alternates)}
@@ -728,7 +728,7 @@ if(ls.indexOf(l)<0)l="ru";document.documentElement.style.visibility="hidden";loc
 </head>
 <body class="chooser">
 <main class="chooser-main">
-  <img class="chooser-logo logo" src="/assets/images/logo.webp" alt="Mitti GO" width="446" height="168" loading="eager">
+  <img class="chooser-logo logo l" src="/assets/images/logo-main.webp" alt="Mitti GO" width="311" height="104" loading="eager"><img class="chooser-logo logo d" src="/assets/images/logo-white.webp" alt="Mitti GO" width="304" height="104" loading="eager">
   <img class="chooser-mascot" src="/assets/images/mascot-waving.webp" alt="">
   <h1>Mitti GO</h1>
   <nav class="chooser-langs" aria-label="Language">
