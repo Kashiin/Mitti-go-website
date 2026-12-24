@@ -61,9 +61,9 @@ ${pricesBlocks({ p, api, app: "GAMES", oneH: t.oneH, h: 4, quiet: true })}
 const GRAD = { purple: ["#A07BFF", "#6D3FE0"], blue: ["#4FB0FF", "#0066E6"], cyan: ["#3FDDF7", "#0598D0"], green: ["#45DE8A", "#0C9F52"], yellow: ["#FFD54A", "#F29A00"], pink: ["#FF8DBC", "#E2407C"] };
 const tile = (icon, look, cls = "g-tile") => `<span class="${cls}" style="--g1:${GRAD[look][0]};--g2:${GRAD[look][1]}"><span class="ms">${icon}</span></span>`;
 /* the skills and the games (indices in `games`) that train them */
-const SKILLS = [["psychology", "purple", [3, 5, 13]], ["visibility", "pink", [0, 2, 4]], ["calculate", "blue", [6, 14]], ["abc", "green", [8]],
+const SKILLS = [["psychology", "purple", [3, 5, 13]], ["visibility", "pink", [0, 2, 4]], ["calculate", "blue", [6, 14, 16, 19]], ["abc", "green", [8, 18, 17]],
   ["palette", "yellow", [7, 1]], ["gesture", "cyan", [15]], ["eco", "green", [9, 10, 11]], ["music_note", "purple", [12]]];
-const AGE_LOOKS = ["yellow", "green", "blue", "purple"];
+const AGE_LOOKS = ["yellow", "green", "blue", "purple", "pink"];
 const check = items => `<ul class="g-checks">${items.map(x => `<li><span class="ms">check_circle</span><span>${x}</span></li>`).join("")}</ul>`;
 const playBadge = (top, cls = "") => `<span class="g-play${cls}"><img src="/assets/images/google-play.svg" alt="" width="32" height="32" decoding="async" loading="lazy"><span><small>${top}</small><b>Google Play</b></span></span>`;
 

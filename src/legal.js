@@ -588,7 +588,7 @@ en: {
    Ads: the app has none yet. When it gets them, rewrite the "ads" section (network, what it receives, link to its policy),
    add the network to "share" and raise GAMES_UPDATED. Analytics in the app: describe it in "server" before the release.
    {{DELETE}} → /{lang}/delete-account/ */
-const GAMES_UPDATED = "2026-12-16";
+const GAMES_UPDATED = "2026-12-24";
 
 /* A section that reads the same in both apps, taken from the Mitti GO document: the company there is "Mitti". */
 const named = x => Array.isArray(x) ? x.map(named) : x.replace(/Mitti GO/g, "Mitti");
@@ -619,7 +619,7 @@ ru: {
     ]]},
     { id: "device", h: "3. Что хранится только на устройстве", body: [
       [
-        "выбранный возраст (например, 4–6 лет), язык, звук, скрытые игры, настройки экранного времени;",
+        "выбранный возраст (например, 4–6 лет), язык, звук, скрытые игры, настройки экранного времени — если вы не управляете этим устройством со своего телефона (об этом в пункте 4);",
         "уровни, звёзды и время игры;",
         "PIN, если вы его включили, и счётчик неверных попыток — в защищённом хранилище."
       ],
@@ -629,23 +629,24 @@ ru: {
       [
         "<b>Запрос цен.</b> Приложение запрашивает общий список цен Pro. Сведений о семье в этом запросе нет.",
         "<b>Аккаунт Google, если вы его подключили:</b> идентификатор Google, адрес почты, имя, даты создания и последнего входа, принятая редакция документов. Аккаунт общий с Mitti GO.",
+        "<b>Устройства детей, если вы управляете ими со своего телефона:</b> модель и платформа устройства, название, которое вы ему дали, выбранная возрастная группа, включённые и скрытые игры, лимит времени на день, закрыто ли приложение, дата подключения и последнего обращения к серверу. О вашем телефоне хранятся модель, платформа, название и эти даты. Если вы не подключаете устройства, этих данных у нас нет.",
         "<b>Тариф:</b> статус Pro, для каких он приложений и до какого числа, активации промокодов и пробного периода, история изменений Pro. Отметка о пробном периоде хранится в виде хешей и остаётся после удаления аккаунта, чтобы период нельзя было получить повторно.",
         "<b>Обращения в поддержку, если вы нам пишете:</b> ваш адрес и текст обращения.",
         "<b>IP-адрес:</b> сервер видит его при каждом запросе и использует, чтобы ограничить частоту запросов. В базе данных он не сохраняется."
       ],
-      "Прогресс, выбранный возраст, время игры и PIN сервер не получает."
+      "Прогресс, время игры, рисунки и PIN сервер не получает никогда. Возрастную группу он получает, только если вы подключили устройство ребёнка."
     ]},
     { id: "ads", h: "5. Реклама", body: [
       "В текущей версии рекламы нет, рекламных библиотек в приложении тоже нет. Если в бесплатной версии появится реклама, мы заранее обновим этот раздел и назовём рекламную сеть."
     ]},
     { id: "children", h: "6. Дети", body: [
-      "Игры рассчитаны на детей 2–7 лет, а устанавливает и настраивает приложение взрослый. Ребёнок не создаёт аккаунт и не вводит личные данные. В детской части нет чатов, покупок, входа в аккаунт и внешних ссылок, размещённых нами. Если вы считаете, что мы по ошибке получили данные ребёнка, напишите нам, и мы их удалим."
+      "Игры рассчитаны на детей 2–10 лет, а устанавливает и настраивает приложение взрослый. Ребёнок не создаёт аккаунт и не вводит личные данные. В детской части нет чатов, покупок, входа в аккаунт и внешних ссылок, размещённых нами. Если вы считаете, что мы по ошибке получили данные ребёнка, напишите нам, и мы их удалим."
     ]},
     { id: "payments", h: "7. Оплата", body: [
       "Pro покупает взрослый через Google Play. Оплату принимает магазин. Мы получаем только сведения о покупке и сроке. Данные карты мы не видим и не храним."
     ]},
     { id: "purposes", h: "8. Зачем мы обрабатываем данные", body: [
-      "Чтобы подключить Pro и восстановить PIN, отвечать на обращения, защищать сервис от злоупотреблений, хранить подтверждение принятых документов и выполнять требования закона."
+      "Чтобы подключить Pro и восстановить PIN, передавать ваши настройки на устройства детей и считать устройства в тарифе, отвечать на обращения, защищать сервис от злоупотреблений, хранить подтверждение принятых документов и выполнять требования закона."
     ]},
     { id: "share", h: "9. Кому передаются данные", body: [[
       "Google — для входа и оплаты через Google Play;",
@@ -654,6 +655,7 @@ ru: {
     ]]},
     { id: "retention", h: "10. Сколько хранятся данные", body: [[
       "аккаунт — пока вы его не удалите;",
+      "данные об устройстве ребёнка — пока вы его не отключите или не удалите аккаунт;",
       "запись об удалённом аккаунте и история Pro (почта, имя, даты, срок оставшегося Pro) — 5 лет после удаления, чтобы вернуть оставшийся Pro при повторном входе и разбирать обращения;",
       "обращения — пока нужны для ответа, по вашей просьбе удалим раньше;",
       "отметка о пробном периоде — бессрочно, в виде хешей;",
@@ -688,7 +690,7 @@ uz: {
     ]]},
     { id: "device", h: "3. Faqat qurilmada saqlanadigan ma’lumotlar", body: [
       [
-        "tanlangan yosh (masalan, 4–6 yosh), til, ovoz, yashirilgan o‘yinlar, ekran vaqti sozlamalari;",
+        "tanlangan yosh (masalan, 4–6 yosh), til, ovoz, yashirilgan o‘yinlar, ekran vaqti sozlamalari — agar bu qurilmani telefoningizdan boshqarmasangiz (bu haqda 4-bandda);",
         "darajalar, yulduzlar va o‘yin vaqti;",
         "PIN (yoqqan bo‘lsangiz) va noto‘g‘ri urinishlar hisoblagichi — himoyalangan xotirada."
       ],
@@ -698,23 +700,24 @@ uz: {
       [
         "<b>Narxlar so‘rovi.</b> Ilova Pro narxlarining umumiy ro‘yxatini so‘raydi. Bu so‘rovda oila haqida ma’lumot yo‘q.",
         "<b>Google akkaunti, agar ulagan bo‘lsangiz:</b> Google identifikatori, elektron pochta manzili, ism, akkaunt yaratilgan va oxirgi marta kirilgan sana, hujjatlarning qabul qilingan tahriri. Akkaunt Mitti GO bilan umumiy.",
+        "<b>Bolalar qurilmalari, agar ularni telefoningizdan boshqarsangiz:</b> qurilma modeli va platformasi, siz bergan nom, tanlangan yosh guruhi, yoqilgan va yashirilgan o‘yinlar, kunlik vaqt limiti, ilova yopilgan-yopilmagani, ulangan va serverga oxirgi murojaat qilingan sana. Telefoningiz haqida model, platforma, nom va shu sanalar saqlanadi. Qurilma ulamasangiz, bizda bu ma’lumotlar bo‘lmaydi.",
         "<b>Tarif:</b> Pro holati, u qaysi ilovalar uchun va qaysi sanagacha amal qilishi, promokod va sinov muddati faollashtirilishi, Pro o‘zgarishlari tarixi. Sinov muddati haqidagi belgi xesh ko‘rinishida saqlanadi va uni qayta olib bo‘lmasligi uchun akkaunt o‘chirilgandan keyin ham qoladi.",
         "<b>Qo‘llab-quvvatlashga murojaatlar, agar bizga yozsangiz:</b> manzilingiz va murojaat matni.",
         "<b>IP-manzil:</b> server uni har bir so‘rovda ko‘radi va so‘rovlar tezligini cheklash uchun ishlatadi. U ma’lumotlar bazasida saqlanmaydi."
       ],
-      "Server natijalar, tanlangan yosh, o‘yin vaqti va PINni olmaydi."
+      "Server natijalar, o‘yin vaqti, rasmlar va PINni hech qachon olmaydi. Yosh guruhini esa faqat bola qurilmasini ulagan bo‘lsangiz oladi."
     ]},
     { id: "ads", h: "5. Reklama", body: [
       "Joriy versiyada reklama yo‘q, ilovada reklama kutubxonalari ham yo‘q. Bepul versiyada reklama paydo bo‘ladigan bo‘lsa, bu bo‘limni oldindan yangilaymiz va reklama tarmog‘ini aytamiz."
     ]},
     { id: "children", h: "6. Bolalar", body: [
-      "O‘yinlar 2–7 yoshli bolalarga mo‘ljallangan, ilovani esa kattalar o‘rnatadi va sozlaydi. Bola akkaunt yaratmaydi va shaxsiy ma’lumot kiritmaydi. Bolalar qismida chatlar, xaridlar, akkauntga kirish va biz joylashtirgan tashqi havolalar yo‘q. Agar bola ma’lumotlarini xato bilan olgan deb hisoblasangiz, bizga yozing — o‘chirib tashlaymiz."
+      "O‘yinlar 2–10 yoshli bolalarga mo‘ljallangan, ilovani esa kattalar o‘rnatadi va sozlaydi. Bola akkaunt yaratmaydi va shaxsiy ma’lumot kiritmaydi. Bolalar qismida chatlar, xaridlar, akkauntga kirish va biz joylashtirgan tashqi havolalar yo‘q. Agar bola ma’lumotlarini xato bilan olgan deb hisoblasangiz, bizga yozing — o‘chirib tashlaymiz."
     ]},
     { id: "payments", h: "7. To‘lov", body: [
       "Pro’ni katta yoshli shaxs Google Play orqali sotib oladi. To‘lovni do‘kon qabul qiladi. Biz faqat xarid va muddat haqidagi ma’lumotni olamiz. Karta ma’lumotlarini ko‘rmaymiz va saqlamaymiz."
     ]},
     { id: "purposes", h: "8. Ma’lumotlarni nima uchun qayta ishlaymiz", body: [
-      "Pro’ni ulash va PINni tiklash, murojaatlarga javob berish, xizmatni suiiste’moldan himoya qilish, hujjatlar qabul qilingani tasdig‘ini saqlash va qonun talablarini bajarish uchun."
+      "Pro’ni ulash va PINni tiklash, sozlamalaringizni bolalar qurilmalariga yetkazish va tarifdagi qurilmalarni hisoblash, murojaatlarga javob berish, xizmatni suiiste’moldan himoya qilish, hujjatlar qabul qilingani tasdig‘ini saqlash va qonun talablarini bajarish uchun."
     ]},
     { id: "share", h: "9. Ma’lumotlar kimga beriladi", body: [[
       "Google — akkauntga kirish va Google Play orqali to‘lov uchun;",
@@ -723,6 +726,7 @@ uz: {
     ]]},
     { id: "retention", h: "10. Ma’lumotlar qancha saqlanadi", body: [[
       "akkaunt — uni o‘chirguningizcha;",
+      "bola qurilmasi haqidagi ma’lumotlar — uni uzguningizcha yoki akkauntni o‘chirguningizcha;",
       "o‘chirilgan akkaunt haqidagi yozuv va Pro tarixi (pochta, ism, sanalar, qolgan Pro muddati) — o‘chirilgandan keyin 5 yil: qayta kirganda qolgan Pro’ni qaytarish va murojaatlarni ko‘rib chiqish uchun;",
       "murojaatlar — javob berish uchun kerak bo‘lguncha, so‘rovingiz bo‘yicha oldinroq o‘chiramiz;",
       "sinov muddati haqidagi belgi — muddatsiz, xesh ko‘rinishida;",
@@ -757,7 +761,7 @@ en: {
     ]]},
     { id: "device", h: "3. What stays on the device only", body: [
       [
-        "the chosen age (for example, 4–6), language, sound, hidden games and Screen Time settings;",
+        "the chosen age (for example, 4–6), language, sound, hidden games and Screen Time settings — unless you manage this device from your own phone (see section 4);",
         "levels, stars and play time;",
         "the PIN, if you turned it on, and the wrong-attempt counter — in secure storage."
       ],
@@ -767,23 +771,24 @@ en: {
       [
         "<b>A price request.</b> The app asks for the general list of Pro prices. This request contains nothing about your family.",
         "<b>Your Google account, if you connected it:</b> your Google ID, e-mail address, name, the dates the account was created and last signed in, and the edition of the documents you accepted. The account is shared with Mitti GO.",
+        "<b>Your children's devices, if you manage them from your phone:</b> the device's model and platform, the name you gave it, the chosen age group, the games turned on and hidden, the daily time limit, whether the app is closed, and the dates it was linked and last contacted the server. For your own phone we keep the model, platform, name and these dates. If you don't link devices, we don't have this data.",
         "<b>Your plan:</b> Pro status, which apps it covers and until when, promo-code and trial activations, and the history of Pro changes. The trial mark is kept as hashes and stays after the account is deleted, so the trial can't be taken again.",
         "<b>Support requests, if you write to us:</b> your address and the text of the request.",
         "<b>IP address:</b> the server sees it with every request and uses it to limit how often requests are made. It is not stored in the database."
       ],
-      "The server doesn't receive progress, the chosen age, play time or the PIN."
+      "The server never receives progress, play time, drawings or the PIN. It receives the age group only if you linked a child's device."
     ]},
     { id: "ads", h: "5. Ads", body: [
       "The current version has no ads, and the app contains no advertising libraries. If ads come to the free version, we will update this section beforehand and name the ad network."
     ]},
     { id: "children", h: "6. Children", body: [
-      "The games are made for children aged 2–7, while an adult installs and sets up the app. The child creates no account and enters no personal data. The children's part has no chats, purchases, sign-in or external links placed by us. If you believe we received a child's data by mistake, write to us and we will delete it."
+      "The games are made for children aged 2–10, while an adult installs and sets up the app. The child creates no account and enters no personal data. The children's part has no chats, purchases, sign-in or external links placed by us. If you believe we received a child's data by mistake, write to us and we will delete it."
     ]},
     { id: "payments", h: "7. Payments", body: [
       "Pro is bought by an adult through Google Play. The store takes the payment. We receive only the purchase and its period. We never see or store card details."
     ]},
     { id: "purposes", h: "8. Why we process data", body: [
-      "To connect Pro and recover the PIN, answer requests, protect the service from abuse, keep a record of the documents you accepted and meet legal duties."
+      "To connect Pro and recover the PIN, send your settings to your children's devices and count the devices in your plan, answer requests, protect the service from abuse, keep a record of the documents you accepted and meet legal duties."
     ]},
     { id: "share", h: "9. Who receives data", body: [[
       "Google — for sign-in and payment through Google Play;",
@@ -792,6 +797,7 @@ en: {
     ]]},
     { id: "retention", h: "10. How long data is kept", body: [[
       "your account — until you delete it;",
+      "data about a child's device — until you unlink it or delete the account;",
       "a record of the deleted account and its Pro history (e-mail address, name, dates, how much Pro was left) — 5 years after the deletion, to bring back the remaining Pro if you sign in again and to handle support requests;",
       "support requests — as long as they are needed for a reply; we delete them earlier on request;",
       "the trial mark — without a time limit, as hashes;",
@@ -820,7 +826,7 @@ ru: {
       "Эти условия — соглашение между вами и Mitti об использовании приложения Mitti Games. Принимать их может только взрослый (18 лет и старше): родитель, законный представитель или другой взрослый, который настраивает приложение для ребёнка. У приложения Mitti GO свои условия."
     ]},
     { id: "service", h: "2. Что такое Mitti Games", body: [
-      "Приложение с короткими развивающими играми для детей 2–7 лет. Уровни зависят от возраста, который выбрал родитель. Игры помогают заниматься, но не заменяют педагога, врача или обучение и не гарантируют результат."
+      "Приложение с короткими развивающими играми для детей 2–10 лет. Уровни зависят от возраста, который выбрал родитель. Игры помогают заниматься, но не заменяют педагога, врача или обучение и не гарантируют результат."
     ]},
     { id: "parent", h: "3. Что делает взрослый", body: [
       "Выбирает возраст и игры, следит за временем игры, держит PIN в секрете, если включил его, и нажимает «Готово», прежде чем отдать устройство ребёнку."
@@ -862,7 +868,7 @@ uz: {
       "Ushbu shartlar — Mitti Games ilovasidan foydalanish bo‘yicha siz bilan Mitti o‘rtasidagi kelishuv. Ularni faqat kattalar (18 yosh va undan katta) qabul qilishi mumkin: ota-ona, qonuniy vakil yoki ilovani bola uchun sozlayotgan boshqa katta yoshli shaxs. Mitti GO ilovasining o‘z shartlari bor."
     ]},
     { id: "service", h: "2. Mitti Games nima", body: [
-      "2–7 yoshli bolalar uchun qisqa rivojlantiruvchi o‘yinlar ilovasi. Darajalar ota-ona tanlagan yoshga bog‘liq. O‘yinlar shug‘ullanishga yordam beradi, lekin pedagog, shifokor yoki ta’lim o‘rnini bosmaydi va natijani kafolatlamaydi."
+      "2–10 yoshli bolalar uchun qisqa rivojlantiruvchi o‘yinlar ilovasi. Darajalar ota-ona tanlagan yoshga bog‘liq. O‘yinlar shug‘ullanishga yordam beradi, lekin pedagog, shifokor yoki ta’lim o‘rnini bosmaydi va natijani kafolatlamaydi."
     ]},
     { id: "parent", h: "3. Kattalar nima qiladi", body: [
       "Yosh va o‘yinlarni tanlaydi, o‘yin vaqtini kuzatadi, PINni yoqqan bo‘lsa, uni sir saqlaydi va qurilmani bolaga berishdan oldin «Tayyor» tugmasini bosadi."
@@ -904,7 +910,7 @@ en: {
       "These terms are an agreement between you and Mitti on using the Mitti Games app. Only an adult (18 or older) may accept them: a parent, legal guardian or another adult who sets the app up for a child. The Mitti GO app has its own terms."
     ]},
     { id: "service", h: "2. What Mitti Games is", body: [
-      "An app with short learning games for children aged 2–7. The levels depend on the age the parent chose. The games help with learning, but they don't replace a teacher, a doctor or schooling and don't guarantee a result."
+      "An app with short learning games for children aged 2–10. The levels depend on the age the parent chose. The games help with learning, but they don't replace a teacher, a doctor or schooling and don't guarantee a result."
     ]},
     { id: "parent", h: "3. The adult's part", body: [
       "The adult chooses the age and the games, keeps an eye on play time, keeps the PIN secret if it is on, and presses Done before handing the device to the child."
