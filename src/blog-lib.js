@@ -74,6 +74,8 @@ const privacyPath = l => `/${l}/privacy/`;
 const termsPath = l => `/${l}/terms/`;
 /* Mitti Games: a section of its own (src/games-lib.js); the account page is shared by both apps */
 const gamesPath = l => `/${l}/games/`;
+const gamesAllPath = l => `/${l}/games/all/`;
+const gamesPlansPath = l => `/${l}/games/pricing/`;
 const gamesPrivacyPath = l => `/${l}/games/privacy/`;
 const gamesTermsPath = l => `/${l}/games/terms/`;
 const deletePath = l => `/${l}/delete-account/`;
@@ -145,4 +147,4 @@ function footerHTML(l, posts, alternates) {
 </div>`;
 }
 
-module.exports = { SITE, LANGS, LANG_NAMES, COLORS, L, FT, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, cover, card, asidePost, footerHTML, navHTML };
+module.exports = { SITE, LANGS, LANG_NAMES, COLORS, L, FT, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesAllPath, gamesPlansPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, cover, card, asidePost, footerHTML, navHTML };

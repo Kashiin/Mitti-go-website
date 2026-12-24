@@ -76,7 +76,7 @@ ru: {
   faq: [
     ["Это то же самое, что Mitti GO?", "Нет, это два отдельных приложения. В Mitti GO ребёнок смотрит видео, которые разрешили родители. В Mitti Games он играет в развивающие игры."],
     ["Нужен ли аккаунт?", "Нет. Бесплатные уровни работают без входа. Аккаунт Google нужен родителю для Pro, для восстановления PIN и чтобы управлять устройствами детей. Он один на оба приложения."],
-    ["Если у меня Pro в Mitti GO, он работает в Mitti Games?", "Если вы взяли Pro для двух приложений, то да. Промокод и пробные 7 дней тоже открывают оба."],
+    ["Если у меня Pro в Mitti GO, он работает в Mitti Games?", "Если вы взяли Pro для двух приложений, то да. Пробные 7 дней тоже открывают оба, а промокод — оба или одно из них."],
     ["Есть ли реклама?", "В бесплатной версии она может показываться. Она неперсонализированная и подходит для детей. В Pro рекламы нет."],
     ["Нужен ли интернет?", "Для самих игр нет."],
     ["Что вы знаете о моём ребёнке?", "Имя, фото и дату рождения приложение не спрашивает, а прогресс хранит только на устройстве. Подробнее — в {{PRIVACY}}."],
@@ -148,7 +148,7 @@ uz: {
   faq: [
     ["Bu Mitti GO bilan bir xilmi?", "Yo‘q, bu ikkita alohida ilova. Mitti GO’da bola ota-onasi ruxsat bergan videolarni ko‘radi. Mitti Games’da esa rivojlantiruvchi o‘yinlar o‘ynaydi."],
     ["Akkaunt kerakmi?", "Yo‘q. Bepul darajalar akkauntsiz ishlaydi. Google akkaunti ota-onaga Pro, PINni tiklash va bolalar qurilmalarini boshqarish uchun kerak. U ikkala ilova uchun bitta."],
-    ["Mitti GO’da Pro bo‘lsa, u Mitti Games’da ishlaydimi?", "Pro’ni ikkala ilova uchun olgan bo‘lsangiz, ha. Promokod va 7 kunlik sinov muddati ham ikkalasini ochadi."],
+    ["Mitti GO’da Pro bo‘lsa, u Mitti Games’da ishlaydimi?", "Pro’ni ikkala ilova uchun olgan bo‘lsangiz, ha. 7 kunlik sinov muddati ham ikkalasini ochadi, promokod esa ikkalasini yoki bittasini."],
     ["Reklama bormi?", "Bepul versiyada ko‘rsatilishi mumkin. U shaxsga moslashtirilmagan va bolalarga mos. Pro’da reklama yo‘q."],
     ["Internet kerakmi?", "O‘yinlarning o‘zi uchun kerak emas."],
     ["Bolam haqida nimalarni bilasiz?", "Ilova ism, surat va tug‘ilgan sanani so‘ramaydi, natijalarni esa faqat qurilmada saqlaydi. Batafsil — {{PRIVACY}}."],
@@ -220,7 +220,7 @@ en: {
   faq: [
     ["Is it the same as Mitti GO?", "No, these are two separate apps. In Mitti GO your child watches the videos you allowed. In Mitti Games they play learning games."],
     ["Do I need an account?", "No. The free levels work without signing in. A parent needs a Google account for Pro, for PIN recovery and to manage children's devices, and one account works for both apps."],
-    ["I have Pro in Mitti GO. Does it work in Mitti Games?", "Yes, if you got Pro for both apps. A promo code and the 7-day trial open both too."],
+    ["I have Pro in Mitti GO. Does it work in Mitti Games?", "Yes, if you got Pro for both apps. The 7-day trial opens both too, and a promo code opens both or one of them."],
     ["Are there ads?", "The free version may show them. They are non-personalised and suitable for children. Pro has no ads."],
     ["Does it need the internet?", "Not for the games themselves."],
     ["What do you know about my child?", "The app doesn't ask for a name, photo or date of birth, and it keeps progress on the device only. More in the {{PRIVACY}}."],

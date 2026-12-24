@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const lib = require(path.join(ROOT, "src/blog-lib.js"));
 const T = require(path.join(ROOT, "src/i18n.js"));
-const { SITE, LANGS, LANG_NAMES, L, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, card, asidePost, cover, footerHTML, navHTML } = lib;
+const { SITE, LANGS, LANG_NAMES, L, pick, esc, fmtDate, readMin, homePath, blogPath, pricingPath, faqPath, howPath, missionPath, privacyPath, termsPath, gamesPath, gamesAllPath, gamesPlansPath, gamesPrivacyPath, gamesTermsPath, deletePath, postPath, abs, card, asidePost, cover, footerHTML, navHTML } = lib;
 const PAGES = require(path.join(ROOT, "src/pages.js"));
 const GL = require(path.join(ROOT, "src/games-lib.js"));
 const { pricesBlocks } = require(path.join(ROOT, "src/prices.js"));
@@ -632,6 +632,8 @@ write("legal-version.json", JSON.stringify({ version: LEGAL.UPDATED }) + "\n");
 const gamesTpl = read("src/templates/games.html");
 const langAlt = f => Object.fromEntries(LANGS.map(l => [l, f(l)]));
 const GAMES_ALT = langAlt(gamesPath);
+const GAMES_ALL_ALT = langAlt(gamesAllPath);
+const GAMES_PLANS_ALT = langAlt(gamesPlansPath);
 const GAMES_PRIVACY_ALT = langAlt(gamesPrivacyPath);
 const GAMES_TERMS_ALT = langAlt(gamesTermsPath);
 const DELETE_ALT = langAlt(deletePath);
@@ -665,7 +667,29 @@ for (const l of LANGS) {
       breadcrumbLD(items),
       qaLD(faq, l)
     ],
-    content: GL.pageHTML(l, { qa: qaHTML(faq, l), prices: GL.pricesHTML(t, PAGES.pricing[l], PRICES_API) })
+    content: GL.pageHTML(l, { qa: qaHTML(faq, l), from: GL.fromPrice(PAGES.pricing[l], PRICES_API) })
+  });
+
+  const all = GL.ALL[l], allUrl = abs(gamesAllPath(l)), allTrail = items.concat({ name: all.crumb, href: gamesAllPath(l) });
+  gamesPage(l, GAMES_ALL_ALT, {
+    page: "games-all", t: all,
+    jsonld: [
+      { "@context": "https://schema.org", "@type": "CollectionPage", "@id": allUrl + "#webpage", url: allUrl, name: all.title, description: all.desc, inLanguage: l, isPartOf: { "@id": SITE + "/#website" }, about: GAMES_APP,
+        mainEntity: { "@type": "ItemList", numberOfItems: t.games.length, itemListElement: t.games.map((name, i) => ({ "@type": "ListItem", position: i + 1, name, url: allUrl + "#" + GL.DETAILS[i].id })) } },
+      breadcrumbLD(allTrail)
+    ],
+    content: GL.allHTML(l, crumbs(l, allTrail))
+  });
+
+  const plans = GL.PLANS[l], plansUrl = abs(gamesPlansPath(l)), plansTrail = items.concat({ name: plans.crumb, href: gamesPlansPath(l) });
+  gamesPage(l, GAMES_PLANS_ALT, {
+    page: "games-pricing", t: plans,
+    jsonld: [
+      { "@context": "https://schema.org", "@type": "WebPage", "@id": plansUrl + "#webpage", url: plansUrl, name: plans.title, description: plans.desc, inLanguage: l, isPartOf: { "@id": SITE + "/#website" }, about: GAMES_APP },
+      breadcrumbLD(plansTrail),
+      qaLD(plans.faq, l)
+    ],
+    content: GL.plansPageHTML(l, { crumbs: crumbs(l, plansTrail), qa: qaHTML(plans.faq, l), prices: GL.pricesHTML(t, PAGES.pricing[l], PRICES_API) })
   });
 
   for (const [key, alts] of [["gamesPrivacy", GAMES_PRIVACY_ALT], ["gamesTerms", GAMES_TERMS_ALT]]) {
@@ -843,6 +867,8 @@ for (const l of LANGS) entries.push(urlEntry(missionPath(l), MISSION_ALT, MISSIO
 for (const l of LANGS) entries.push(urlEntry(privacyPath(l), PRIVACY_ALT, PRIVACY_ALT.ru, LEGAL.UPDATED, "0.3"));
 for (const l of LANGS) entries.push(urlEntry(termsPath(l), TERMS_ALT, TERMS_ALT.ru, LEGAL.UPDATED, "0.3"));
 for (const l of LANGS) entries.push(urlEntry(gamesPath(l), GAMES_ALT, GAMES_ALT.ru, TODAY, "0.9"));
+for (const l of LANGS) entries.push(urlEntry(gamesAllPath(l), GAMES_ALL_ALT, GAMES_ALL_ALT.ru, TODAY, "0.8"));
+for (const l of LANGS) entries.push(urlEntry(gamesPlansPath(l), GAMES_PLANS_ALT, GAMES_PLANS_ALT.ru, TODAY, "0.8"));
 for (const l of LANGS) entries.push(urlEntry(gamesPrivacyPath(l), GAMES_PRIVACY_ALT, GAMES_PRIVACY_ALT.ru, LEGAL.GAMES_UPDATED, "0.3"));
 for (const l of LANGS) entries.push(urlEntry(gamesTermsPath(l), GAMES_TERMS_ALT, GAMES_TERMS_ALT.ru, LEGAL.GAMES_UPDATED, "0.3"));
 for (const l of LANGS) entries.push(urlEntry(deletePath(l), DELETE_ALT, DELETE_ALT.ru, TODAY, "0.3"));
