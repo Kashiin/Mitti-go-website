@@ -2,7 +2,7 @@
    Russian is the master copy. Facts come from the Mitti Games app repo (docs/GAMES.md §2, §4); names of the games: `games` in src/games.js.
    `skills`: [index in `skills` of src/games.js, how much the game uses it: 3 = the main thing, 2 = a lot, 1 = a little].
    The marks are our own estimate from what the child does in the game, not a measurement, and the page says so. Never promise a result.
-   Pictures: the app's pic_game_*.webp in assets/images/games/play/ (alphabet = pic_abc, shop = pic_basket, as on the app's Home; a missing file shows the icon tile). */
+   Pictures: the app's pic_game_*.webp in assets/images/games/play/ (shop = pic_basket, as on the app's Home; alphabet = letter blocks Ö Я A made for the site; a missing file shows the icon tile). */
 
 /* in the order of `games`; bands: indices in AGES of src/games.js */
 const DETAILS = [
