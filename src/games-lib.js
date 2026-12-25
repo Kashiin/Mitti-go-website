@@ -3,7 +3,7 @@
 const lib = require("./blog-lib.js");
 const { pricesBlocks } = require("./prices.js");
 const { GAME_LOOKS, AGES, games: G, deleteAccount: DEL } = require("./games.js");
-const { DETAILS, FEATURED, all: ALL } = require("./games-all.js");
+const { DETAILS, FEATURED, all: ALL, soon: SOON, SOON_PICS } = require("./games-all.js");
 const fs = require("fs"), path = require("path");
 const PLANS = require("./games-plans.js");
 const { COLORS, LANGS, LANG_NAMES, L, esc, homePath, gamesPath, gamesAllPath, gamesPlansPath, gamesPrivacyPath, gamesTermsPath, deletePath } = lib;
@@ -88,6 +88,10 @@ const endHTML = t => `<section class="g-end">
   </div>
 </section>`;
 
+/* the games to come: not links, nothing to open yet */
+const soonHTML = l => `<div class="g-soon"><h2>${SOON[l].h}</h2><p class="g-sub">${SOON[l].sub}</p>
+    <ul class="g-games">${SOON[l].games.map(([n, s], i) => `<li><div class="g-soon-card"><em>${SOON[l].mark}</em><img class="g-pic" src="/assets/images/games/play/${SOON_PICS[i]}.webp" alt="" loading="lazy" decoding="async"><b>${n}</b><span>${s}</span></div></li>`).join("")}</ul></div>`;
+
 /* /{lang}/games/all/: every game with what is inside, how it gets harder and what it trains. crumbs: from tools/build.mjs */
 function allHTML(l, crumbs) {
   const t = G[l], a = ALL[l];
@@ -113,6 +117,7 @@ function allHTML(l, crumbs) {
     <div class="g-filter" role="group" aria-label="${a.filter}" hidden><b>${a.filter}</b><button type="button" data-age="" aria-pressed="true">${a.any}</button>${AGES.map(([band], i) => `<button type="button" data-age="${i}" aria-pressed="false">${band}</button>`).join("")}</div>
     <div class="g-note"><span class="ms">info</span><div><b>${a.noteH}</b><p>${a.note}</p></div></div>
     <div class="g-all-list">${t.games.map(game).join("\n")}</div>
+    ${soonHTML(l)}
   </div>
 </section>
 ${endHTML(t)}
@@ -203,6 +208,7 @@ function pageHTML(l, { qa, from }) {
     <div class="g-title"><h2>${t.gamesH}</h2><p class="g-sub">${t.levelsNote}</p></div>
     <ul class="g-games">${FEATURED.map(i => `<li><a href="${gamesAllPath(l)}#${DETAILS[i].id}">${gamePic(i)}<b>${t.games[i]}</b><span>${t.gameInfo[i]}</span></a></li>`).join("")}</ul>
     <div class="g-all-go"><a class="btn primary" href="${gamesAllPath(l)}"><span>${ALL[l].button}</span><span class="ms">arrow_forward</span></a></div>
+    ${soonHTML(l)}
   </div>
 </section>
 <section class="g-sec" id="skills">

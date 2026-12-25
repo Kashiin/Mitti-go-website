@@ -1295,7 +1295,15 @@ body.games{--blue:var(--games);--onblue:var(--ongames);--pblue:var(--ppurple);
 .g-pic.is-tile{display:grid;place-items:center}
 .g-all-go{display:flex;justify-content:center;margin-top:26px}
 .g-games b{font-size:18px;font-weight:900;line-height:1.2}
-.g-games a > span:last-child{color:var(--ink2);font-size:14.5px;line-height:1.35}
+.g-games a > span:last-child,.g-soon-card > span{color:var(--ink2);font-size:14.5px;line-height:1.35}
+.g-soon{margin-top:44px}
+.g-soon h2{margin:0 0 6px}
+.g-soon .g-sub{margin:0 0 20px}
+.g-soon-card{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:22px 14px 20px;border-radius:26px;background:var(--card);border:2px dashed var(--line);text-align:center}
+.g-soon-card .g-pic{opacity:.8}
+.g-all .g-soon{margin-bottom:56px}
+@media (max-width:620px){.g-games .g-soon-card{padding:12px 10px 16px}.g-games .g-soon-card em{position:static}}
+.g-soon-card em{position:absolute;top:12px;left:12px;font-style:normal;font-size:13px;font-weight:900;line-height:1;padding:6px 10px;border-radius:99px;background:#ffd54a;color:#3d2c00}
 
 /* /{lang}/games/all/ */
 .g-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

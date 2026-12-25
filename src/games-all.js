@@ -138,4 +138,12 @@ en: {
 }
 };
 
-module.exports = { DETAILS, FEATURED, all };
+/* The games to come, in the order they will be made (owner, 2026-12-25). No dates and no ages: they are not settled. */
+const SOON_PICS = ["soon-space", "soon-dino", "soon-clean", "soon-body"];
+const soon = {
+  ru: { h: "Скоро новые игры", sub: "Их пока нет в приложении, они появятся в будущих обновлениях.", mark: "Скоро", games: [["Космос", "планеты, звёзды и ракеты"], ["Динозавры", "кто жил на Земле задолго до нас"], ["Чистая планета", "как правильно сортировать мусор"], ["Части тела", "где нос, локоть и колено"]] },
+  uz: { h: "Tez kunda yangi o‘yinlar", sub: "Ular hali ilovada yo‘q, keyingi yangilanishlarda paydo bo‘ladi.", mark: "Tez kunda", games: [["Koinot", "sayyoralar, yulduzlar va raketalar"], ["Dinozavrlar", "bizdan ancha oldin Yerda kim yashagan"], ["Toza sayyora", "chiqindini qanday to‘g‘ri ajratish kerak"], ["Tana a’zolari", "burun, tirsak va tizza qayerda"]] },
+  en: { h: "New games coming soon", sub: "They are not in the app yet. They will come in future updates.", mark: "Soon", games: [["Space", "planets, stars and rockets"], ["Dinosaurs", "who lived on Earth long before us"], ["Clean planet", "how to sort rubbish the right way"], ["Parts of the body", "where the nose, elbow and knee are"]] }
+};
+
+module.exports = { DETAILS, FEATURED, all, soon, SOON_PICS };
