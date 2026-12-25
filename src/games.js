@@ -11,20 +11,20 @@ const GAME_LOOKS = [
   ["abc", "green"], ["pets", "yellow"], ["volume_up", "pink"], ["restaurant", "green"],
   ["piano", "purple"], ["format_list_numbered", "cyan"], ["schedule", "blue"], ["gesture", "pink"],
   ["calculate", "yellow"], ["translate", "cyan"], ["sort_by_alpha", "purple"], ["storefront", "green"],
-  ["category", "yellow"]
+  ["category", "yellow"], ["public", "blue"]
 ];
 /* how many games each age sees (GAMES.md §4, without Mitti Art) */
-const AGES = [["2–4", 9], ["3–5", 12], ["4–6", 16], ["5–7", 17], ["7–10", 14]];
+const AGES = [["2–4", 9], ["3–5", 12], ["4–6", 16], ["5–7", 18], ["7–10", 15]];
 
 const games = {
 ru: {
   title: "Mitti Games — развивающие игры для детей 2–10 лет",
-  desc: "21 короткая игра: пазлы, счёт, таблица умножения, геометрия, алфавит, английские слова и логика. Уровни по возрасту, работает без интернета, ошибки не наказываются.",
+  desc: "22 короткие игры: пазлы, счёт, таблица умножения, геометрия, география, алфавит, английские слова и логика. Уровни по возрасту, работает без интернета, ошибки не наказываются.",
   nav: { games: "Игры", skills: "Развитие", parents: "Родителям", plans: "Тарифы", faq: "Вопросы" },
   navSub: "Игры для детей 2–10 лет", navLabel: "Меню Mitti Games", back: "Перейти на сайт Mitti GO",
   eyebrow: "Развивающие игры для детей 2–10 лет",
   h1: "Игры, в которые ребёнок играет сам",
-  lede: "21 короткая развивающая игра для детей 2–10 лет. Вы выбираете возраст, а уровни подстраиваются под ребёнка.",
+  lede: "22 короткие развивающие игры для детей 2–10 лет. Вы выбираете возраст, а уровни подстраиваются под ребёнка.",
   soon: "Скоро в Google Play", cta: "Посмотреть игры",
   whyH: "Почему Mitti Games",
   why: [
@@ -33,11 +33,11 @@ ru: {
     ["Сложность растёт сама", "В играх по 45 уровней на возраст: от лёгких к более трудным. Если трудно, игра становится проще."],
     ["Без интернета", "Игры и уровни уже внутри приложения. Интернет нужен только для входа в аккаунт, тарифа и рекламы."]
   ],
-  gamesH: "21 игра в одном приложении", gamesSub: "Каждому возрасту показываем свои игры.",
+  gamesH: "22 игры в одном приложении", gamesSub: "Каждому возрасту показываем свои игры.",
   age: "{a} года|{a} лет", count: "{n} игр",
-  games: ["Найди пару", "Пазл", "Найди тень", "Лабиринт", "Найди отличия", "Подумай", "Цифры и счёт", "Цвета и фигуры", "Буквы", "Животные", "Голоса животных", "Кто что ест", "Пианино", "Сначала — потом", "Время", "Обведи по точкам", "Таблица умножения", "Английские слова", "Алфавит", "Магазин", "Геометрия"],
-  gameInfo: ["Открой карточки и запомни, где одинаковые", "Собери картинку из кусочков", "Подбери предмет к его тени", "Проведи героя к выходу", "Найди, чем отличаются две картинки", "Задачки на логику и смекалку", "Цифры и счёт предметов", "Узнай цвет и форму", "Знакомство с буквами", "Узнай зверя по картинке", "Кто так говорит? Угадай по звуку", "Накорми каждого зверя", "Нажимай на клавиши и слушай ноты", "Расставь события по порядку", "Часы и время дня", "Веди пальчиком по точкам", "Умножай, дели и находи пары", "Читай слова и собирай их из букв", "Все буквы: узбекские, русские и английские", "Посчитай покупку и дай сдачу", "Рассматривай фигуры и рисуй их по точкам"],
-  stats: [["21", "мини-игра"], ["45", "уровней на возраст"], ["5", "возрастных групп"], ["3", "языка: UZ, RU, EN"]],
+  games: ["Найди пару", "Пазл", "Найди тень", "Лабиринт", "Найди отличия", "Подумай", "Цифры и счёт", "Цвета и фигуры", "Буквы", "Животные", "Голоса животных", "Кто что ест", "Пианино", "Сначала — потом", "Время", "Обведи по точкам", "Таблица умножения", "Английские слова", "Алфавит", "Магазин", "Геометрия", "География"],
+  gameInfo: ["Открой карточки и запомни, где одинаковые", "Собери картинку из кусочков", "Подбери предмет к его тени", "Проведи героя к выходу", "Найди, чем отличаются две картинки", "Задачки на логику и смекалку", "Цифры и счёт предметов", "Узнай цвет и форму", "Знакомство с буквами", "Узнай зверя по картинке", "Кто так говорит? Угадай по звуку", "Накорми каждого зверя", "Нажимай на клавиши и слушай ноты", "Расставь события по порядку", "Часы и время дня", "Веди пальчиком по точкам", "Умножай, дели и находи пары", "Читай слова и собирай их из букв", "Все буквы: узбекские, русские и английские", "Посчитай покупку и дай сдачу", "Рассматривай фигуры и рисуй их по точкам", "Крути глобус, узнавай страны и флаги"],
+  stats: [["22", "мини-игры"], ["45", "уровней на возраст"], ["5", "возрастных групп"], ["3", "языка: UZ, RU, EN"]],
   cta2: "Как это работает",
   levelsNote: "В играх по 45 уровней на возраст: от лёгких к более трудным. Если трудно, игра становится проще. В «Алфавите» уровней нет: все буквы открыты сразу.",
   skillsH: "Что развивает Mitti Games", skillsSub: "Каждая игра тренирует что-то своё.",
@@ -91,12 +91,12 @@ ru: {
 
 uz: {
   title: "Mitti Games — 2–10 yoshli bolalar uchun rivojlantiruvchi o‘yinlar",
-  desc: "21 ta qisqa o‘yin: pazl, hisob, ko‘paytirish jadvali, geometriya, alifbo, inglizcha so‘zlar va mantiq. Yoshga mos darajalar, internetsiz ishlaydi, xato uchun jazo yo‘q.",
+  desc: "22 ta qisqa o‘yin: pazl, hisob, ko‘paytirish jadvali, geometriya, geografiya, alifbo, inglizcha so‘zlar va mantiq. Yoshga mos darajalar, internetsiz ishlaydi, xato uchun jazo yo‘q.",
   nav: { games: "O‘yinlar", skills: "Rivojlanish", parents: "Ota-onalarga", plans: "Tariflar", faq: "Savollar" },
   navSub: "2–10 yoshli bolalar uchun o‘yinlar", navLabel: "Mitti Games menyusi", back: "Mitti GO saytiga o‘tish",
   eyebrow: "2–10 yoshli bolalar uchun rivojlantiruvchi o‘yinlar",
   h1: "Bola o‘zi o‘ynaydigan o‘yinlar",
-  lede: "2–10 yoshli bolalar uchun 21 ta qisqa rivojlantiruvchi o‘yin. Siz yoshni tanlaysiz, darajalar esa bolaga moslashadi.",
+  lede: "2–10 yoshli bolalar uchun 22 ta qisqa rivojlantiruvchi o‘yin. Siz yoshni tanlaysiz, darajalar esa bolaga moslashadi.",
   soon: "Tez kunda Google Play’da", cta: "O‘yinlarni ko‘rish",
   whyH: "Nega Mitti Games",
   why: [
@@ -105,11 +105,11 @@ uz: {
     ["Murakkablik o‘zi oshadi", "O‘yinlarda har bir yosh uchun 45 tadan daraja: osonidan qiyinrog‘iga. Qiyin bo‘lsa, o‘yin osonlashadi."],
     ["Internetsiz", "O‘yinlar va darajalar ilovaning ichida. Internet faqat akkauntga kirish, tarif va reklama uchun kerak."]
   ],
-  gamesH: "Bitta ilovada 21 ta o‘yin", gamesSub: "Har bir yoshga o‘z o‘yinlarini ko‘rsatamiz.",
+  gamesH: "Bitta ilovada 22 ta o‘yin", gamesSub: "Har bir yoshga o‘z o‘yinlarini ko‘rsatamiz.",
   age: "{a} yosh|{a} yosh", count: "{n} ta o‘yin",
-  games: ["Juftini top", "Pazl", "Soyani top", "Labirint", "Farqini top", "O‘ylab ko‘r", "Raqamlar", "Ranglar va shakllar", "Harflar", "Hayvonlar", "Hayvonlar ovozi", "Hayvonlar nima yeydi", "Pianino", "Avval — keyin", "Vaqt", "Nuqtalar bo‘ylab chiz", "Ko‘paytirish jadvali", "Inglizcha so‘zlar", "Alifbo", "Do‘kon", "Geometriya"],
-  gameInfo: ["Kartochkalarni och va bir xillarini esla", "Rasmni bo‘laklardan yig‘", "Narsani soyasiga mosla", "Qahramonni chiqishga olib bor", "Ikki rasmning farqini top", "Mantiq va zukkolik topshiriqlari", "Raqamlar va narsalarni sanash", "Rang va shaklni bil", "Harflar bilan tanishuv", "Hayvonni rasmidan tani", "Bu qaysi hayvon? Ovozidan top", "Har bir hayvonni ovqatlantir", "Tugmalarni bos va notalarni tingla", "Voqealarni tartib bilan joylashtir", "Soat va kun vaqtlari", "Barmoq bilan nuqtalar bo‘ylab yur", "Ko‘paytir, bo‘l va juftini top", "So‘zlarni o‘qi va harflardan yig‘", "Barcha harflar: o‘zbek, rus va ingliz", "Xaridni hisobla va qaytimini ber", "Shakllarni ko‘r va nuqtalar bo‘ylab chiz"],
-  stats: [["21", "ta mini-o‘yin"], ["45", "ta daraja har bir yosh uchun"], ["5", "ta yosh guruhi"], ["3", "ta til: UZ, RU, EN"]],
+  games: ["Juftini top", "Pazl", "Soyani top", "Labirint", "Farqini top", "O‘ylab ko‘r", "Raqamlar", "Ranglar va shakllar", "Harflar", "Hayvonlar", "Hayvonlar ovozi", "Hayvonlar nima yeydi", "Pianino", "Avval — keyin", "Vaqt", "Nuqtalar bo‘ylab chiz", "Ko‘paytirish jadvali", "Inglizcha so‘zlar", "Alifbo", "Do‘kon", "Geometriya", "Geografiya"],
+  gameInfo: ["Kartochkalarni och va bir xillarini esla", "Rasmni bo‘laklardan yig‘", "Narsani soyasiga mosla", "Qahramonni chiqishga olib bor", "Ikki rasmning farqini top", "Mantiq va zukkolik topshiriqlari", "Raqamlar va narsalarni sanash", "Rang va shaklni bil", "Harflar bilan tanishuv", "Hayvonni rasmidan tani", "Bu qaysi hayvon? Ovozidan top", "Har bir hayvonni ovqatlantir", "Tugmalarni bos va notalarni tingla", "Voqealarni tartib bilan joylashtir", "Soat va kun vaqtlari", "Barmoq bilan nuqtalar bo‘ylab yur", "Ko‘paytir, bo‘l va juftini top", "So‘zlarni o‘qi va harflardan yig‘", "Barcha harflar: o‘zbek, rus va ingliz", "Xaridni hisobla va qaytimini ber", "Shakllarni ko‘r va nuqtalar bo‘ylab chiz", "Globusni aylantir, davlat va bayroqlarni bil"],
+  stats: [["22", "ta mini-o‘yin"], ["45", "ta daraja har bir yosh uchun"], ["5", "ta yosh guruhi"], ["3", "ta til: UZ, RU, EN"]],
   cta2: "Qanday ishlaydi",
   levelsNote: "O‘yinlarda har bir yosh uchun 45 tadan daraja: osonidan qiyinrog‘iga. Qiyin bo‘lsa, o‘yin osonlashadi. “Alifbo”da daraja yo‘q: barcha harflar birdan ochiq.",
   skillsH: "Mitti Games nimani rivojlantiradi", skillsSub: "Har bir o‘yin o‘ziga xos ko‘nikmani mashq qildiradi.",
@@ -163,12 +163,12 @@ uz: {
 
 en: {
   title: "Mitti Games — learning games for kids aged 2–10",
-  desc: "21 short games: puzzles, counting, times table, geometry, alphabet, English words and logic. Levels by age, works offline, mistakes are never punished.",
+  desc: "22 short games: puzzles, counting, times table, geometry, geography, alphabet, English words and logic. Levels by age, works offline, mistakes are never punished.",
   nav: { games: "Games", skills: "Skills", parents: "For parents", plans: "Plans", faq: "FAQ" },
   navSub: "Games for ages 2–10", navLabel: "Mitti Games menu", back: "Go to the Mitti GO site",
   eyebrow: "Learning games for ages 2–10",
   h1: "Games your child can play alone",
-  lede: "21 short learning games for ages 2–10. You pick the age, and the levels adapt to your child.",
+  lede: "22 short learning games for ages 2–10. You pick the age, and the levels adapt to your child.",
   soon: "Coming soon to Google Play", cta: "See the games",
   whyH: "Why Mitti Games",
   why: [
@@ -177,11 +177,11 @@ en: {
     ["Difficulty grows by itself", "Games have 45 levels for each age, from easy to harder. If it gets hard, the game gets easier."],
     ["No internet needed", "The games and levels are already in the app. The internet is only needed for sign-in, the plan and ads."]
   ],
-  gamesH: "21 games in one app", gamesSub: "Each age sees its own games.",
+  gamesH: "22 games in one app", gamesSub: "Each age sees its own games.",
   age: "Ages {a}|Ages {a}", count: "{n} games",
-  games: ["Find the pair", "Puzzle", "Find the shadow", "Maze", "Spot the difference", "Think", "Numbers", "Colours & shapes", "Letters", "Animals", "Animal sounds", "Who eats what", "Piano", "First, then", "Time", "Trace the dots", "Times table", "English words", "Alphabet", "Shop", "Geometry"],
-  gameInfo: ["Flip the cards and remember the matching ones", "Put the picture together", "Match each thing to its shadow", "Lead the hero to the exit", "Find what is different in two pictures", "Little puzzles for logic and wits", "Numbers and counting things", "Learn colours and shapes", "Meet the letters", "Know each animal by its picture", "Who says that? Guess by the sound", "Feed every animal", "Press the keys and hear the notes", "Put events in the right order", "Clocks and times of day", "Follow the dots with a finger", "Multiply, divide and find the pairs", "Read words and build them from letters", "Every letter: Uzbek, Russian and English", "Add up the prices and give change", "Look at shapes and draw them by dots"],
-  stats: [["21", "mini-games"], ["45", "levels per age"], ["5", "age groups"], ["3", "languages: UZ, RU, EN"]],
+  games: ["Find the pair", "Puzzle", "Find the shadow", "Maze", "Spot the difference", "Think", "Numbers", "Colours & shapes", "Letters", "Animals", "Animal sounds", "Who eats what", "Piano", "First, then", "Time", "Trace the dots", "Times table", "English words", "Alphabet", "Shop", "Geometry", "Geography"],
+  gameInfo: ["Flip the cards and remember the matching ones", "Put the picture together", "Match each thing to its shadow", "Lead the hero to the exit", "Find what is different in two pictures", "Little puzzles for logic and wits", "Numbers and counting things", "Learn colours and shapes", "Meet the letters", "Know each animal by its picture", "Who says that? Guess by the sound", "Feed every animal", "Press the keys and hear the notes", "Put events in the right order", "Clocks and times of day", "Follow the dots with a finger", "Multiply, divide and find the pairs", "Read words and build them from letters", "Every letter: Uzbek, Russian and English", "Add up the prices and give change", "Look at shapes and draw them by dots", "Turn the globe, learn countries and flags"],
+  stats: [["22", "mini-games"], ["45", "levels per age"], ["5", "age groups"], ["3", "languages: UZ, RU, EN"]],
   cta2: "How it works",
   levelsNote: "Games have 45 levels for each age, from easy to harder. If it gets hard, the game gets easier. Alphabet has no levels: every letter is open from the start.",
   skillsH: "What Mitti Games builds", skillsSub: "Each game trains something of its own.",

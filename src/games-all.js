@@ -1,4 +1,4 @@
-/* Mitti Games: the page /{lang}/games/all/ — what is inside each of the 21 games and what it trains, UZ / RU / EN.
+/* Mitti Games: the page /{lang}/games/all/ — what is inside each of the 22 games and what it trains, UZ / RU / EN.
    Russian is the master copy. Facts come from the Mitti Games app repo (docs/GAMES.md §2, §4); names of the games: `games` in src/games.js.
    `skills`: [index in `skills` of src/games.js, how much the game uses it: 3 = the main thing, 2 = a lot, 1 = a little].
    The marks are our own estimate from what the child does in the game, not a measurement, and the page says so. Never promise a result.
@@ -26,10 +26,11 @@ const DETAILS = [
   { id: "english-words", pic: "english", bands: [4], skills: [[3, 3], [1, 1]] },
   { id: "alphabet", pic: "alphabet", bands: [3, 4], skills: [[3, 3]] },
   { id: "shop", pic: "shop", bands: [4], skills: [[2, 3], [1, 1]] },
-  { id: "geometry", pic: "geometry", bands: [3, 4], skills: [[4, 3], [5, 2], [2, 1]] }
+  { id: "geometry", pic: "geometry", bands: [3, 4], skills: [[4, 3], [5, 2], [2, 1]] },
+  { id: "geography", pic: "geography", bands: [3, 4], skills: [[6, 3], [1, 2]] }
 ];
 /* the games shown on /{lang}/games/ */
-const FEATURED = [0, 1, 3, 6, 8, 9, 16, 17];
+const FEATURED = [21, 0, 1, 3, 6, 8, 9, 17];
 
 /* info: [what is inside, how it gets harder, what it gives the child] */
 const all = {
@@ -37,7 +38,7 @@ ru: {
   title: "Все игры Mitti Games: что внутри и что они развивают",
   desc: "Все игры Mitti Games для детей 2–10 лет: что делает ребёнок, как растёт сложность и какие навыки тренирует каждая игра. Удобный выбор по возрасту.",
   crumb: "Все игры", h1: "Все игры Mitti Games",
-  lede: "Здесь описана каждая из 21 игры: что делает ребёнок, как она усложняется и что тренирует.",
+  lede: "Здесь описана каждая из 22 игр: что делает ребёнок, как она усложняется и что тренирует.",
   button: "Все игры с описанием", more: "Подробнее", filter: "Возраст ребёнка", any: "Все",
   inside: "Что внутри", harder: "Как усложняется", gives: "Что это даёт ребёнку", trains: "Что тренирует",
   marks: ["немного", "заметно", "больше всего"],
@@ -63,15 +64,16 @@ ru: {
     ["Нужно прочитать английское слово и найти картинку или назвать то, что нарисовано.", "От простых слов к похожим, потом пропущенная буква и сборка слова целиком.", "Ребёнок запоминает английские слова вместе с картинкой и тем, как они пишутся."],
     ["Узбекский, русский или английский алфавит на выбор. Нажмите на букву, и прозвучат её название и слово с ней.", "Уровней нет: все буквы открыты сразу и бесплатно.", "Ребёнок знакомится с буквами в своём темпе и может повторять их сколько угодно раз."],
     ["Панда покупает, а ребёнок продаёт. Нужно сложить цены и дать правильную сдачу игрушечными деньгами.", "От 1–2 товаров и купюры до 20 000 до 3–6 товаров и 100 000.", "Ребёнок считает в уме на понятном примере и учится обращаться с деньгами."],
-    ["Фигуры от круга и квадрата до куба и пирамиды. Объёмные можно крутить пальцем. Ребёнок ставит фигуры на их контуры и рисует сам, соединяя точки.", "В 5–7 лет от 3 простых фигур до 6, а затем появляются куб, шар и пирамида. В 7–10 лет добавляются трапеция, восьмиугольник, цилиндр и конус, до 7 фигур сразу.", "Ребёнок запоминает названия фигур, видит, сколько у них сторон и углов, и знакомится с геометрией ещё до уроков."]
+    ["Фигуры от круга и квадрата до куба и пирамиды. Объёмные можно крутить пальцем. Ребёнок ставит фигуры на их контуры и рисует сам, соединяя точки.", "В 5–7 лет от 3 простых фигур до 6, а затем появляются куб, шар и пирамида. В 7–10 лет добавляются трапеция, восьмиугольник, цилиндр и конус, до 7 фигур сразу.", "Ребёнок запоминает названия фигур, видит, сколько у них сторон и углов, и знакомится с геометрией ещё до уроков."],
+    ["Большой глобус, который можно крутить и приближать: 195 стран, океаны и моря, 18 знаменитых мест, от пирамид до Регистана. Нажми на страну, и панда расскажет о ней. В заданиях ребёнок узнаёт флаги, столицы и части света и ищет страны на глобусе.", "В 5–7 лет от 16 самых известных стран до 44, в 7–10 лет до 80. Вариантов ответа становится больше, а найти страну на глобусе труднее.", "Ребёнок запоминает страны, флаги и столицы и начинает понимать, где что находится на Земле."]
   ]
 },
 uz: {
   title: "Mitti Games’ning barcha o‘yinlari: ichida nima bor, nimani rivojlantiradi",
-  desc: "2–10 yoshli bolalar uchun Mitti Games’ning 21 ta o‘yini: bola nima qiladi, murakkablik qanday oshadi va har bir o‘yin qaysi ko‘nikmani mashq qildiradi.",
+  desc: "2–10 yoshli bolalar uchun Mitti Games’ning 22 ta o‘yini: bola nima qiladi, murakkablik qanday oshadi va har bir o‘yin qaysi ko‘nikmani mashq qildiradi.",
   crumb: "Barcha o‘yinlar", h1: "Mitti Games’ning barcha o‘yinlari",
-  lede: "Bu yerda 21 ta o‘yinning har biri haqida yozilgan: bola nima qiladi, o‘yin qanday murakkablashadi va nimani mashq qildiradi.",
-  button: "21 ta o‘yin tavsifi bilan", more: "Batafsil", filter: "Bolaning yoshi", any: "Hammasi",
+  lede: "Bu yerda 22 ta o‘yinning har biri haqida yozilgan: bola nima qiladi, o‘yin qanday murakkablashadi va nimani mashq qildiradi.",
+  button: "22 ta o‘yin tavsifi bilan", more: "Batafsil", filter: "Bolaning yoshi", any: "Hammasi",
   inside: "Ichida nima bor", harder: "Qanday murakkablashadi", gives: "Bolaga nima beradi", trains: "Nimani mashq qildiradi",
   marks: ["biroz", "sezilarli", "eng ko‘p"],
   noteH: "Belgilarni qanday o‘qish kerak", note: "Uchta nuqta — o‘yinning asosiy ko‘nikmasi, ikkita — sezilarli yordam beradi, bitta — biroz. Bu tadqiqot natijasi emas, topshiriqlarga qarab bergan bahomiz. Har bir bola o‘z sur’atida rivojlanadi, o‘yinlar esa muloqot, sayr va mashg‘ulotlar o‘rnini bosmaydi.",
@@ -96,15 +98,16 @@ uz: {
     ["Inglizcha so‘zni o‘qib, rasmini topish yoki rasmdagi narsaning nomini topish kerak.", "Oddiy so‘zlardan o‘xshash so‘zlarga, keyin tushib qolgan harf va so‘zni to‘liq yig‘ish.", "Bola inglizcha so‘zlarni rasmi va yozilishi bilan birga eslab qoladi."],
     ["O‘zbek, rus yoki ingliz alifbosi tanlanadi. Harfni bossangiz, uning nomi va shu harfli so‘z yangraydi.", "Darajalar yo‘q: barcha harflar birdan va bepul ochiq.", "Bola harflar bilan o‘z sur’atida tanishadi va ularni istagancha takrorlay oladi."],
     ["Panda sotib oladi, bola esa sotadi. Narxlarni qo‘shib, o‘yinchoq pulda to‘g‘ri qaytim berish kerak.", "1–2 ta narsa va 20 000 gacha puldan 3–6 ta narsa va 100 000 gacha.", "Bola tushunarli misolda xayolan hisoblaydi va pul bilan muomala qilishni o‘rganadi."],
-    ["Doira va kvadratdan kub va piramidagacha bo‘lgan shakllar. Hajmli shakllarni barmoq bilan aylantirish mumkin. Bola shakllarni o‘z konturiga qo‘yadi va nuqtalarni birlashtirib, o‘zi chizadi.", "5–7 yoshda 3 ta oddiy shakldan 6 tagacha, keyin kub, shar va piramida qo‘shiladi. 7–10 yoshda trapetsiya, sakkizburchak, silindr va konus ham bor, bir vaqtda 7 tagacha shakl.", "Bola shakllarning nomini eslab qoladi, nechta tomoni va burchagi borligini ko‘radi va geometriya bilan darslardan oldin tanishadi."]
+    ["Doira va kvadratdan kub va piramidagacha bo‘lgan shakllar. Hajmli shakllarni barmoq bilan aylantirish mumkin. Bola shakllarni o‘z konturiga qo‘yadi va nuqtalarni birlashtirib, o‘zi chizadi.", "5–7 yoshda 3 ta oddiy shakldan 6 tagacha, keyin kub, shar va piramida qo‘shiladi. 7–10 yoshda trapetsiya, sakkizburchak, silindr va konus ham bor, bir vaqtda 7 tagacha shakl.", "Bola shakllarning nomini eslab qoladi, nechta tomoni va burchagi borligini ko‘radi va geometriya bilan darslardan oldin tanishadi."],
+    ["Aylantirish va yaqinlashtirish mumkin bo‘lgan katta globus: 195 ta davlat, okean va dengizlar, piramidalardan Registongacha 18 ta mashhur joy. Davlatni bossangiz, panda u haqida aytib beradi. Topshiriqlarda bola bayroqlar, poytaxtlar va dunyo qismlarini bilib oladi, davlatlarni globusdan topadi.", "5–7 yoshda eng mashhur 16 ta davlatdan 44 tagacha, 7–10 yoshda 80 tagacha. Javob variantlari ko‘payadi, davlatni globusdan topish esa qiyinlashadi.", "Bola davlatlar, bayroqlar va poytaxtlarni eslab qoladi va Yer yuzida nima qayerda ekanini tushuna boshlaydi."]
   ]
 },
 en: {
   title: "All Mitti Games: what is inside and what each game trains",
-  desc: "All 21 Mitti Games for ages 2–10: what your child does, how each game gets harder and which skills it trains. Pick games by age.",
+  desc: "All 22 Mitti Games for ages 2–10: what your child does, how each game gets harder and which skills it trains. Pick games by age.",
   crumb: "All games", h1: "All Mitti Games",
-  lede: "Here is each of the 21 games: what your child does, how it gets harder and what it trains.",
-  button: "All 21 games in detail", more: "Read more", filter: "Your child's age", any: "All",
+  lede: "Here is each of the 22 games: what your child does, how it gets harder and what it trains.",
+  button: "All 22 games in detail", more: "Read more", filter: "Your child's age", any: "All",
   inside: "What's inside", harder: "How it gets harder", gives: "What your child gets", trains: "What it trains",
   marks: ["a little", "a lot", "the most"],
   noteH: "How to read the marks", note: "Three dots mark the game's main skill, two mean it helps a lot, one means a little. This is our own estimate based on the tasks, not the result of a study. Every child develops at their own pace, and games don't replace talking, walks and lessons.",
@@ -129,7 +132,8 @@ en: {
     ["Read an English word and find its picture, or name what is drawn.", "From simple words to similar ones, then a missing letter and building the whole word.", "Your child remembers English words together with a picture and their spelling."],
     ["The Uzbek, Russian or English alphabet to choose from. Tap a letter to hear its name and a word with it.", "No levels: every letter is open from the start and free.", "Your child meets the letters at their own pace and can repeat them as often as they like."],
     ["The panda buys and your child sells. Add up the prices and give the right change in play money.", "From 1–2 things and up to 20,000 to 3–6 things and up to 100,000.", "Your child does mental arithmetic on a clear example and learns to handle money."],
-    ["Shapes from a circle and a square to a cube and a pyramid. The solid ones can be turned with a finger. Your child puts shapes onto their outlines and draws them by joining the dots.", "At 5–7, from 3 simple shapes to 6, and then a cube, a ball and a pyramid appear. At 7–10 there are also a trapezoid, an octagon, a cylinder and a cone, with up to 7 shapes at once.", "Your child remembers the names of shapes, sees how many sides and corners they have and meets geometry before it comes up in lessons."]
+    ["Shapes from a circle and a square to a cube and a pyramid. The solid ones can be turned with a finger. Your child puts shapes onto their outlines and draws them by joining the dots.", "At 5–7, from 3 simple shapes to 6, and then a cube, a ball and a pyramid appear. At 7–10 there are also a trapezoid, an octagon, a cylinder and a cone, with up to 7 shapes at once.", "Your child remembers the names of shapes, sees how many sides and corners they have and meets geometry before it comes up in lessons."],
+    ["A big globe to turn and zoom: 195 countries, oceans and seas, and 18 famous places, from the pyramids to Registan. Tap a country and the panda tells about it. In the tasks your child learns flags, capitals and parts of the world and finds countries on the globe.", "At 5–7, from the 16 best-known countries to 44; at 7–10, up to 80. There are more answers to choose from, and the country is further away on the globe.", "Your child remembers countries, flags and capitals and starts to see where things are on Earth."]
   ]
 }
 };
